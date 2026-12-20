@@ -4,7 +4,7 @@ const parentId = folder => folder.folder?.id ?? folder.folder ?? null;
 export async function configureLibrary() {
   if (!game.user?.isGM || game.users.activeGM?.id !== game.user.id) return;
   const module = game.modules.get(MOD);
-  const packs = module.packs.map(p => game.packs.get(`${MOD}.${p.name}`)).filter(Boolean);
+  const packs = [...module.packs].map(p => game.packs.get(`${MOD}.${p.name}`)).filter(Boolean);
   // Persist actual server-side pack permissions, including existing world overrides.
   for (const pack of packs) {
     if (pack.ownership.PLAYER !== 'NONE' || pack.ownership.TRUSTED !== 'NONE') {
@@ -23,6 +23,8 @@ export async function configureLibrary() {
   };
   async function arrange(nodes, parent = null) {
     for (const node of nodes) {
+      const populated=n=>[...(n.packs??[])].some(name=>game.packs.get(MOD+'.'+name))||[...(n.folders??[])].some(populated);
+      if(!populated(node))continue;
       let folder = game.folders.find(f => f.type === 'Compendium' && f.name === node.name && parentId(f) === (parent?.id ?? null));
       if (node.name === 'Багровое Причастие') {
         const old = game.folders.find(f => f.type === 'Compendium' && f.name === node.name && !parentId(f));
@@ -49,4 +51,4 @@ Hooks.once('init', () => game.settings.register(MOD, 'libraryLayoutVersion', {sc
 Hooks.once('ready', () => configureLibrary().catch(error => {
   console.error(MOD, error);
   ui.notifications.error('Мир Ортес: не удалось обновить доступ или папки библиотек. Подробности в консоли.');
-}));
+}).finally(()=>Hooks.callAll('ortesLibraryReady')));

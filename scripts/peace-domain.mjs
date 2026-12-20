@@ -6,7 +6,13 @@ const owns=(a,u)=>u?.isGM||a?.testUserPermission?.(u,'OWNER');
 const now=()=>Number(game.time.worldTime);
 export const clericLevel=a=>Number(a.items.find(i=>i.type==='class'&&i.system.identifier==='cleric')?.system.levels??0);
 const has=(a,k)=>a.items.some(i=>feature(i)===k);
-const token=a=>{const t=a.token?.document??a.token;if(t?.parent?.id===canvas.scene?.id)return t;return a.getActiveTokens?.(true,true)?.find(t=>t.parent?.id===canvas.scene?.id)??null;};
+function token(a,preferred){
+ const own=a.token?.document??a.token;
+ if(own&&own.parent?.id===canvas.scene?.id)return own;
+ const tokens=a.getActiveTokens?.(false,true)?.filter(t=>t.parent?.id===canvas.scene?.id&&t.actor?.uuid===a.uuid)??[];
+ return tokens.find(t=>t.id===preferred)??tokens.find(t=>t.object?.controlled)??tokens[0]??null;
+}
+const hasDefense=(data,k)=>data?.[k]===true||Object.values(data??{}).some(v=>v&&typeof v==='object'&&hasDefense(v,k));
 export function turnStamp(c){return c?.started?`${c.id}:${c.round}:${c.turn}`:null;}
 export function reactionStamp(c,a){const index=c?.turns?.findIndex(t=>t.actor?.uuid===a.uuid)??-1;return c?.started?`${c.id}:${c.round-(c.turn<index?1:0)}`:null;}
 export function bondRange(level){return level>=17?60:30;}
@@ -20,8 +26,8 @@ export function augmentRoll(original,bonus){
 export function expansiveResistance(_actor,damages,options){
  if(options.ortesPeaceResistance!==true)return;
  for(const d of damages){
-  if(!(d.value>0)||Object.values(d.active??{}).some(v=>v?.resistance||v?.immunity))continue;
-  const vulnerable=Object.values(d.active??{}).some(v=>v?.vulnerability);
+  if(!(d.value>0)||hasDefense(d.active,'resistance')||hasDefense(d.active,'immunity'))continue;
+  const vulnerable=hasDefense(d.active,'vulnerability');
   d.value=Math.trunc(d.value/(vulnerable?2:1)/2)*(vulnerable?2:1);
  }
  damages.amount=Math.trunc(damages.reduce((n,d)=>n+d.value,0));
@@ -69,7 +75,10 @@ async function groupFor(item){
  if(!source||!usableBond(group,now())||group.id!==ref.id||!has(source,'bond'))throw Error('Связь закончилась.');
  const member=group.members.find(m=>m.actor===item.actor.uuid&&m.token===ref.token);if(!member)throw Error('Существо не участвует в этой связи.');
  const self=await fromUuid(member.token);if(!self?.actor||self.actor.uuid!==item.actor.uuid)throw Error('Токен участника недоступен.');
- const others=(await Promise.all(group.members.filter(m=>m.token!==self.uuid).map(m=>fromUuid(m.token)))).filter(Boolean);
+ const others=(await Promise.all(group.members.filter(m=>m.token!==self.uuid).map(async m=>{
+  const other=await fromUuid(m.token);
+  return other?.actor?.uuid===m.actor?other:null;
+ }))).filter(Boolean);
  const nearby=others.filter(t=>close(self,t,bondRange(clericLevel(source))));
  return {source,group,self,others,nearby};
 }
@@ -81,9 +90,9 @@ async function controlTemplate(){
 async function ensureMember(source,group,t,template,item){
  const ref={id:group.id,source:source.uuid,token:t.uuid};
  if(!t.actor.items.some(i=>feature(i)==='controls'&&flag(i,'peaceMember')?.id===group.id)){
-  const control=template.toObject();delete control._id;control.flags[MOD].peaceMember=ref;control.system.requirements='Участник Ободряющей связи';await t.actor.createEmbeddedDocuments('Item',[control]);
+  const control=template.toObject();delete control._id;delete control.folder;control.flags[MOD].peaceMember=ref;control.system.requirements='Участник Ободряющей связи';await t.actor.createEmbeddedDocuments('Item',[control]);
  }
- if(!t.actor.effects.some(e=>flag(e,'peaceMember')?.id===group.id))await t.actor.createEmbeddedDocuments('ActiveEffect',[{name:clericLevel(source)>=6?'Ободряющая и Защитная связь':'Ободряющая связь',img:item.img,origin:item.uuid,transfer:false,disabled:false,changes:[],duration:{seconds:Math.max(0,group.expires-now()),startTime:now()},flags:{[MOD]:{peaceMember:ref}}}]);
+ if(!t.actor.effects.some(e=>flag(e,'peaceMember')?.id===group.id))await t.actor.createEmbeddedDocuments('ActiveEffect',[{name:clericLevel(source)>=6?'Ободряющая и Защитная связь':'Ободряющая связь',img:item.img,origin:item.uuid,transfer:false,disabled:false,type:'base',system:{changes:[]},duration:{value:Math.max(0,Math.ceil(group.expires-now())),units:'seconds'},start:{time:Math.floor(now())},flags:{[MOD]:{peaceMember:ref}}}]);
 }
 export async function repairPeaceMembers(){
  if(!gm())return;
@@ -97,12 +106,12 @@ export async function repairPeaceMembers(){
    group={...group,members:[{token:self.uuid,actor:self.actor.uuid},...group.members]};await source.setFlag(MOD,'peaceBond',group);
   }
   template??=await controlTemplate();
-  for(const m of group.members){const t=await fromUuid(m.token);if(t?.actor)await ensureMember(source,group,t,template,item);}
+  for(const m of group.members){const t=await fromUuid(m.token);if(t?.actor?.uuid===m.actor)await ensureMember(source,group,t,template,item);}
  }
 }
 for(const event of ['ready','canvasReady'])Hooks.on(event,()=>{void serial(repairPeaceMembers).catch(report);});
 async function makeBond(item,req){
- const actor=item.actor,ts=await targets(req),self=token(actor),max=Number(actor.system.attributes.prof);
+ const actor=item.actor,ts=await targets(req),self=token(actor,req.speaker?.token),max=Number(actor.system.attributes.prof);
  if(self&&flag(item,'peaceIncludeCaster')!==false&&!ts.some(t=>t.actor.uuid===self.actor.uuid))ts.unshift(self);
  if(ts.length>max)throw Error(`Включая жреца, можно связать не больше ${max} существ. Уберите лишнюю цель; применение не потрачено.`);
  const valid=()=>{awake(actor);if(!self||!ts.length||ts.length>max||new Set(ts.map(t=>t.actor.uuid)).size!==ts.length||ts.some(t=>!close(self,t,30)))throw Error('Выберите от 1 до бонуса мастерства разных существ в пределах 30 футов на сцене.');if(Number(item.system.uses.spent??0)>=max)throw Error('Применения связи закончились.');};valid();
@@ -125,7 +134,7 @@ async function addBonus(item,req,payload={}){
  const [mid,n]=data.roll.split(':'),m=game.messages.get(mid),i=Number(n);if(!m||!eligibleRoll(m,actor)||!Number.isInteger(i)||!m.rolls[i])throw Error('Бросок недоступен.');
  const turn=turnStamp(game.combat),recorded=flag(m,'peaceRollTurn');
  if(turn&&recorded!==turn)throw Error('Бросок сделан не в текущий ход.');
- if(flag(m,'peaceBonus')||turn&&flag(actor,'peaceBonusTurn')===turn)throw Error('К4 уже использован для этого броска или хода.');
+ if(m.rolls.some(r=>r.options?.ortesPeaceDie)||flag(m,'peaceBonus')||turn&&flag(actor,'peaceBonusTurn')===turn)throw Error('К4 уже использован для этого броска или хода.');
  const die=payload.playerDie?req.rolls?.[0]:await new Roll('1d4').evaluate();
  if(!die||die.formula?.replace(/\s/g,'')!=='1d4'&&payload.playerDie||!(die.total>=1&&die.total<=4))throw Error('Нужен бросок 1к4.');
  const updated=augmentRoll(m.rolls[i],die);
@@ -201,24 +210,32 @@ export async function playerBonus(item,original){
  const actor=item.actor;if(!owns(actor,game.user))return;
  if(!game.users.activeGM)throw Error('Нужен активный ведущий.');
  const c=await groupFor(item);if(!c.nearby.length)throw Error('Для к4 рядом нужен другой участник этой же связи: не дальше 30 футов (60 футов с 17-го уровня).');
- const turn=turnStamp(game.combat);if(turn&&flag(actor,'peaceBonusTurn')===turn)throw Error('К4 связи уже использован в этот ход.');
+ const turn=turnStamp(game.combat);if(turn&&(flag(actor,'peaceBonusTurn')===turn||nativeUses.get(actor.uuid)===turn))throw Error('К4 связи уже использован в этот ход.');
  let selected=original;
  if(!selected){const choices=game.messages.contents.filter(m=>eligibleRoll(m,actor)&&!flag(m,'peaceBonus')&&(!turn||flag(m,'peaceRollTurn')===turn)).slice(-20).reverse();if(!choices.length)throw Error('Сначала совершите бросок атаки, проверки или спасброска.');
   const data=await form('Ободряющая связь',`<label>Бросок<select name="roll">${choices.map(m=>`<option value="${m.id}">${esc(m.flavor||m.type)}: ${m.rolls[0].total}</option>`).join('')}</select></label>`);if(!data)return;selected=game.messages.get(data.roll);
  }
- if(!eligibleRoll(selected,actor))throw Error('Выберите бросок атаки, проверки или спасброска этого участника.');if(flag(selected,'peaceBonus'))throw Error('К4 уже добавлен к этому броску.');
+ if(!eligibleRoll(selected,actor))throw Error('Выберите бросок атаки, проверки или спасброска этого участника.');if(selected.rolls.some(r=>r.options?.ortesPeaceDie)||flag(selected,'peaceBonus'))throw Error('К4 уже добавлен к этому броску.');
  const die=await new Roll('1d4').evaluate();
  await ChatMessage.create({speaker:ChatMessage.getSpeaker({actor}),flavor:'Ободряющая связь',rolls:[die.toJSON()],whisper:selected.whisper??[],blind:selected.blind??false,flags:{[MOD]:{peaceRequest:{kind:'bonus',item:item.uuid,roll:selected.id,index:0,playerDie:true}}}});
 }
 Hooks.on('dnd5e.preUseActivity',a=>{
- if(feature(a.item)==='balm'){bindBalmResource(a);return;}
+ if(feature(a.item)==='balm'){if(!bindBalmResource(a)){ui.notifications.warn('У жреца нет ресурса «Проведение энергии».');return false;}return;}
  const action=a.flags?.[MOD]?.peaceAction;if(!action)return;
  if(!game.users.activeGM){ui.notifications.warn('Для способностей Домена мира нужен активный ведущий.');return false;}
+ if(action==='bond'){
+  const actor=a.item.actor;
+  const caster=token(actor);
+  if(!caster){ui.notifications.warn('Откройте сцену с токеном жреца.');return false;}
+  const targets=[...game.user.targets].map(t=>(t.document??t).uuid);
+  void ChatMessage.create({speaker:ChatMessage.getSpeaker({actor,token:caster}),content:'<p>Ободряющая связь</p>',flags:{[MOD]:{peaceRequest:{kind:'bond',item:a.item.uuid,targets}}}}).catch(report);
+  return false;
+ }
  if(action==='bonus'){void playerBonus(a.item).catch(report);return false;}
  if(action==='protect'){
   const item=feature(a.item)==='controls'?a.item:a.item.actor.items.find(i=>feature(i)==='controls'&&flag(i,'peaceMember'));
   if(!item){ui.notifications.warn('Сначала создайте Ободряющую связь с этим участником.');return false;}
-  void ChatMessage.create({speaker:ChatMessage.getSpeaker({actor:item.actor}),content:'<p>Защитная связь</p>',flags:{[MOD]:{peaceRequest:{kind:'protect',item:item.uuid,targets:[...game.user.targets].map(t=>t.document.uuid)}}}}).catch(report);return false;
+  void ChatMessage.create({speaker:ChatMessage.getSpeaker({actor:item.actor}),content:'<p>Защитная связь</p>',flags:{[MOD]:{peaceRequest:{kind:'protect',item:item.uuid,targets:[...game.user.targets].map(t=>(t.document??t).uuid)}}}}).catch(report);return false;
  }
 });
 Hooks.on('preCreateChatMessage',m=>{if(['attack','check','save','initiative'].includes(m.type))m.updateSource({[`flags.${MOD}.peaceRollTurn`]:turnStamp(game.combat)});});
@@ -230,8 +247,8 @@ Hooks.on('createChatMessage',m=>{
  }
 });
 Hooks.on('renderChatMessageHTML',(m,html)=>{
- const actor=m.getAssociatedActor?.();if(actor&&owns(actor,game.user)&&eligibleRoll(m,actor)&&!flag(m,'peaceBonus')){
-  const control=actor.items.find(i=>feature(i)==='controls'&&flag(i,'peaceMember'));if(control){const b=document.createElement('button');b.type='button';b.textContent='Ободряющая связь: +к4';b.addEventListener('click',()=>{void bonusClick(b,control,m);});html.append(b);}
+ const actor=m.getAssociatedActor?.();if(actor&&owns(actor,game.user)&&eligibleRoll(m,actor)&&!flag(m,'peaceBonus')&&!m.rolls.some(r=>r.options?.ortesPeaceDie)){
+  const control=actor.items.find(i=>feature(i)==='controls'&&flag(i,'peaceMember'));if(control&&(!turnStamp(game.combat)||flag(actor,'peaceBonusTurn')!==turnStamp(game.combat))){const b=document.createElement('button');b.type='button';b.textContent='Ободряющая связь: +к4';b.addEventListener('click',()=>{void bonusClick(b,control,m);});html.append(b);}
  }
  if(flag(m,'peaceRequest')||feature(m.getAssociatedActivity?.()?.item)!=='balm'&&m.getAssociatedActivity?.()?.flags?.[MOD]?.peaceAction){const state=flag(m,'peaceResolved'),p=document.createElement('p');p.textContent=({done:'Способность применена.',cancelled:'Отмена: ресурсы не потрачены.',applying:'Выполняется…',failed:'Выполнение прервано: проверьте уже потраченные ресурсы, перемещение и хиты. Не повторяйте запрос.',rejected:'Запрос отклонён: '+(state?.error??'')})[state?.status]??'Ожидает подтверждения ведущего.';html.append(p);}
 });
@@ -249,17 +266,22 @@ Hooks.on('ready',()=>{void migratePeace().catch(report);});
 
 export function bindBalmResource(activity){
  const actor=activity.item.actor;
- const resource=actor.items.find(i=>i!==activity.item&&(flag(i,'peaceChannelResource')||i.system.identifier==='channel-divinity-cleric'))??actor.items.find(i=>i!==activity.item&&Number(i.system.uses?.max)>0&&/божественный канал|проведение энергии|channel divinity/i.test(i.name??''));
- const target=resource?.id??(Number(activity.item.system.uses?.max)>0?'':'feat:channel-divinity-cleric');
+ const resources=actor.items.filter(i=>i.id!==activity.item.id&&Number(i.system.uses?.max)>0);
+ const resource=resources.find(i=>flag(i,'peaceChannelResource'))??
+  resources.find(i=>['channel-divinity-cleric','channel-divinity','cleric-channel-divinity'].includes(i.system.identifier))??
+  resources.find(i=>/^(божественный канал|проведение энергии|channel divinity)(?:$|\s*[[(])/i.test(i.name?.trim()??''));
+ if(!resource&&!(Number(activity.item.system.uses?.max)>0))return false;
+ const target=resource?.id??'';
  for(const c of activity.consumption?.targets??[])if(c.type==='itemUses')c.target=target;
+ return true;
 }
 export async function bonusClick(button,item,message){
  button.disabled=true;try{await playerBonus(item,message);}catch(e){report(e);}finally{button.disabled=false;}
 }
 const nativeUses=new Map();
-function rollActor(config){const s=config?.subject;return s?.actor??(s?.items?s:null);}
+function rollActor(config){const s=config?.subject;return s?.actor??s?.item?.actor??(s?.items?s:null);}
 export function setupPeaceRoll(config,dialog){
- if(!config.hookNames?.some(n=>['d20Test','attack','abilityCheck','savingThrow','initiative'].includes(n)))return;
+ if(!config?.hookNames?.some(n=>['d20Test','attack','abilityCheck','savingThrow','initiative'].includes(n)))return;
  const actor=rollActor(config),control=actor?.items.find(i=>feature(i)==='controls'&&flag(i,'peaceMember'));
  if(!control||!owns(actor,game.user))return;
  config.ortesPeaceControl=control.uuid;
@@ -279,8 +301,8 @@ export async function renderPeaceRoll(app){
 Hooks.on('renderApplicationV2',app=>{void renderPeaceRoll(app).catch(report);});
 Hooks.on('renderRollConfigurationDialog',app=>{void renderPeaceRoll(app).catch(report);});
 export function buildPeaceRoll(app,config,formData,index){
- if(index!==0||!app.config?.ortesPeaceControl||!formData?.get('ortesPeaceDie'))return;
- const c=rollContexts.get(app);if(c&&(!usableBond(flag(c.source,'peaceBond'),now())||!c.others.some(t=>close(c.self,t,bondRange(clericLevel(c.source))))))return;
+ if(index!==0||config.options?.ortesPeaceDie||!app.config?.ortesPeaceControl||![true,'true','on','1'].includes(formData?.object?.ortesPeaceDie??formData?.get('ortesPeaceDie')))return;
+ const c=rollContexts.get(app);if(c&&(flag(c.source,'peaceBond')?.id!==c.group.id||!usableBond(flag(c.source,'peaceBond'),now())||!c.others.some(t=>close(c.self,t,bondRange(clericLevel(c.source))))))return;
  config.parts.push('1d4');config.options??={};config.options.ortesPeaceDie=app.config.ortesPeaceControl;
 }
 Hooks.on('dnd5e.buildRollConfig',buildPeaceRoll);

@@ -149,6 +149,47 @@ test('caster counts toward cap, is not duplicated, and explicit exclusion remain
 test('repair restores caster and missing member controls without spending uses or extending duration',async()=>{
  const h=harness();await h.item('bond').setFlag(MOD,'peaceIncludeCaster',false);await h.ctx.processPeace(h.request('bond','bond',[h.ally.token]));const expires=h.cleric.getFlag(MOD,'peaceBond').expires;
  await h.item('bond').unsetFlag(MOD,'peaceIncludeCaster');h.game.time.worldTime=150;await h.ctx.repairPeaceMembers();await h.ctx.repairPeaceMembers();
- assert.equal(h.cleric.getFlag(MOD,'peaceBond').expires,expires);assert.equal(h.item('bond').system.uses.spent,1);assert.equal(h.cleric.items.filter(i=>i.flags[MOD]?.peaceFeature==='controls').length,1);assert.equal(h.cleric.effects[0].duration.seconds,550);
+ assert.equal(h.cleric.getFlag(MOD,'peaceBond').expires,expires);assert.equal(h.item('bond').system.uses.spent,1);assert.equal(h.cleric.items.filter(i=>i.flags[MOD]?.peaceFeature==='controls').length,1);assert.equal(h.cleric.effects[0].duration.value,550);
  assert.equal(h.cleric.getFlag(MOD,'peaceBond').members.length,2);
+});
+
+test('6.1.2 preUseActivity captures target and caster, GM creates effect without prompting',async()=>{
+ const h=harness(6);
+ h.game.user.targets=new Set([{document:h.ally.token}]);
+ const a={item:h.item('bond'),flags:{[MOD]:{peaceAction:'bond'}}};
+ assert.equal(h.hooks.get('dnd5e.preUseActivity')[0](a),false);
+ const msg=doc({...h.output.shift(),author:h.game.user});
+ await h.ctx.processPeace(msg);
+ assert.equal(h.ally.effects[0].duration.units,'seconds');
+ assert.equal(h.cleric.effects.length,1);
+ assert.equal(h.item('bond').system.uses.spent,1);
+ assert.equal(h.ally.effects[0].start.time,100);
+});
+test('special resistance and native d4 cannot be applied twice',async()=>{
+ const h=harness(17);await h.bond();
+ const ds=[{value:7,active:{special:{physical:{resistance:true}}}}];
+ h.ctx.expansiveResistance(h.cleric,ds,{ortesPeaceResistance:true});
+ assert.equal(ds.amount,7);
+ const r=h.roll();
+ r.rolls[0].options={ortesPeaceDie:'control'};
+ await assert.rejects(h.ctx.playerBonus(h.item('controls',h.ally),r),/уже добавлен/);
+});
+test('Balm ignores unrelated features and supports shared translated channel pool',()=>{
+ const h=harness();
+ h.channel.system.identifier='unknown';h.channel.name='Божественный канал: другой домен';
+ const activity={item:h.item('balm'),consumption:{targets:[{type:'itemUses'}]}};
+ assert.equal(h.ctx.bindBalmResource(activity),false);
+ h.channel.name='Проведение энергии [Channel Divinity]';
+ assert.equal(h.ctx.bindBalmResource(activity),true);
+ assert.equal(activity.consumption.targets[0].target,h.channel.id);
+});
+
+test('unchecked checkbox from native FormDataExtended does not spend the die',()=>{
+ const h=harness(),roll={parts:[],options:{}},app={config:{ortesPeaceControl:'id'}};
+ h.ctx.buildPeaceRoll(app,roll,{object:{ortesPeaceDie:false},get:()=>'false'},0);
+ h.ctx.buildPeaceRoll(app,roll,{get:()=>'false'},0);
+ assert.equal(roll.parts.length,0);
+ h.ctx.buildPeaceRoll(app,roll,{get:()=>'true'},0);
+ h.ctx.buildPeaceRoll(app,roll,{get:()=>'true'},0);
+ assert.deepEqual(roll.parts,['1d4']);
 });

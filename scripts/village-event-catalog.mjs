@@ -1105,7 +1105,27 @@ export function eventEffectText(e){
 }
 
 // Village-owned definitions; existing pending/history entries remain immutable snapshots.
-export function eventDefinitions(s){return [...EVENTS,...(s.customEvents??[])].map(e=>{const entry={...structuredClone(e),...structuredClone(s.eventOverrides?.[e.id]??{}),id:e.id};const limit=entry.maxOccurrences;if(entry.followUp&&limit!==null&&eventCount(s,e.id)>=limit)return {...entry,...structuredClone(entry.followUp),id:e.id,continuation:true};return entry;});}
-export function eventRange(s,key){const index=eventDefinitions(s).findIndex(e=>e.id===key);return s.eventRanges?.[key]??(index>=0&&index<100?[index+1,index+1]:[0,0]);}
+export function eventDefinitions(s){return [...EVENTS,...(s.customEvents??[])].map(e=>{const entry={...structuredClone(e),...structuredClone(s.eventOverrides?.[e.id]??{}),id:e.id};const limit=entry.maxOccurrences;if(entry.followUp&&limit!==null&&eventCount(s,e.id)>=limit)return {...entry,...structuredClone(entry.followUp),id:e.id,continuation:true};return entry;}).map(e=>({...e,marked:eventMarked(s,e)}));}
+export function eventRange(s,key){const index=EVENTS.findIndex(e=>e.id===key);return s.eventRanges?.[key]??(index>=0&&index<100?[index+1,index+1]:[0,0]);}
 export function eventSettings(s){return {mode:s.eventSettings?.mode??'manual',interval:s.eventSettings?.interval??7,cooldown:s.eventSettings?.cooldown??60};}
 export function eventAtRoll(s,roll){return eventDefinitions(s).find(e=>{const [a,b]=eventRange(s,e.id);return a>0&&roll>=a&&roll<=b;});}
+
+export const markKey=e=>e.id+(e.continuation?'#next':'');
+export function eventMarked(s,e){
+ const k=markKey(e);
+ return s.eventMarks?.includes(k)??(s.eventHistory??[]).some(p=>p.eventKey===e.id&&p.status==='applied'&&!!p.continuation===!!e.continuation);
+}
+export function markEvents(source,mode,id){
+ const s=structuredClone(source),events=eventDefinitions(s);
+ const marked=new Set(events.filter(e=>e.marked).map(markKey));
+ if(mode==='all')s.eventMarks=events.map(markKey);
+ else if(mode==='none')s.eventMarks=[];
+ else{
+  const e=events.find(e=>e.id===id);
+  if(!e||mode!=='toggle')throw Error('Неизвестная отметка.');
+  if(e.marked)marked.delete(markKey(e));else marked.add(markKey(e));
+  s.eventMarks=[...marked];
+ }
+ s.revision++;
+ return s;
+}

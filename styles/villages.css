@@ -75,3 +75,51 @@
 @media(max-width:700px){.ortes-villages .ortes-economy-grid{grid-template-columns:repeat(2,minmax(0,1fr));}}
 
 .ortes-villages button.ortes-adjust{width:auto;min-width:28px;padding:2px 7px;margin-left:4px;font-size:12px;line-height:1.4;}
+
+.ortes-quests progress{width:100%;accent-color:#699c80}
+.ortes-quests article{background:var(--ortes-card,#213036);border:1px solid #47615e;border-radius:7px;margin:12px 0;padding:14px}
+.ortes-quests article h4{margin:4px 0;font-size:1.2em}
+.ortes-quests article footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ortes-quests details{margin:10px 0;padding:8px;border-left:3px solid #699c80}
+.ortes-quests summary{font-weight:bold;cursor:pointer}
+
+.ortes-party article,.ortes-party .ortes-toolbar,.ortes-event{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:9px;border-bottom:1px solid var(--ortes-border)}
+.ortes-party article small{color:var(--ortes-muted)}
+.ortes-party .ortes-money{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.ortes-party .ortes-money label{min-width:0;background:var(--ortes-panel);border:1px solid var(--ortes-border);padding:12px;border-radius:6px}
+.ortes-party .ortes-money input{display:block;width:100%;margin-top:6px;color:#efcf8c;font-size:19px;height:38px}
+.ortes-party .ortes-money input:focus{outline:2px solid var(--ortes-accent)}
+.ortes-roster-checks{display:grid;gap:6px;max-height:55vh;overflow:auto}
+.ortes-roster-checks label{padding:5px;border-bottom:1px solid var(--ortes-border)}
+.ortes-roster-checks input[type="checkbox"]{flex:0 0 18px}
+.ortes-party select{flex:1;min-width:130px}
+.ortes-drop{border:1px dashed var(--ortes-accent);padding:14px;text-align:center}
+.ortes-event{flex-wrap:wrap;gap:5px;padding:5px 0}
+.ortes-event>button{flex:1;justify-content:flex-start;text-align:left;display:flex;gap:14px}
+.ortes-event>button b{min-width:64px;text-align:center;color:#efcf8c}
+.ortes-event>button span{margin-left:auto}
+.ortes-event.seen>button{opacity:.55;background:#11191a}
+.ortes-event.seen>button:hover,.ortes-event.seen>button:focus-visible{opacity:1}
+.ortes-event details[open]{flex-basis:100%}
+.ortes-event summary{cursor:pointer;padding:6px 12px}
+
+.ortes-catalog-link{display:flex;align-items:center;gap:5px;padding:7px 5px}
+.ortes-catalog-link button{background:#233731;color:#eef0db;min-height:40px;border:1px solid #638577}
+.ortes-catalog-link button:first-child{flex:1;font-weight:bold}
+.ortes-catalog-link button:last-child{width:34px}
+.ortes-catalog-link button:hover{background:#375249}
+.directory:not(:has(input[name="search"]:not(:placeholder-shown))) .ortes-hidden-pack{display:none!important}
+.directory:has(input[name="search"]:not(:placeholder-shown)) .ortes-catalog-link{display:none}
+.ortes-catalog{padding-top:0}
+.ortes-catalog header{position:sticky;top:0;z-index:1;background:var(--ortes-bg);display:flex;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--ortes-border)}
+.ortes-catalog header input{flex:1}
+.ortes-catalog output{white-space:nowrap;color:var(--ortes-accent)}
+.ortes-catalog article{display:flex;align-items:center;gap:14px;padding:10px 2px;border-bottom:1px solid var(--ortes-border)}
+.ortes-catalog article img{width:54px;height:54px;object-fit:cover;object-position:top;border-radius:8px}
+.ortes-catalog article>div{flex:1;min-width:0}
+.ortes-catalog article strong{font-size:16px}
+.ortes-catalog article button{width:100%;display:flex;align-items:center;gap:10px;text-align:left;padding:4px 8px;min-height:28px;height:auto;line-height:1.3;margin-top:4px}
+.ortes-catalog article button span{flex:1}
+.ortes-catalog article button b{color:#f0ce89;white-space:nowrap}
+.ortes-catalog [hidden]{display:none!important}
+.ortes-catalog article[draggable=true]{cursor:pointer}

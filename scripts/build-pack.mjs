@@ -8,8 +8,24 @@ import { organizePack } from './pack-folders.mjs';
 
 const manifest = JSON.parse(fs.readFileSync('module.json', 'utf8'));
 const expected = { 'blood-spells': 30, actors: 17, abilities: 96, relics: 7, 'iron-hounds': 8, settlements: 4, 'suigu-residents': 8, 'key-npcs': 29, valkrein: 3, 'world-items': 14, 'key-npc-lore': 6, 'player-subclasses': 8, 'westerholm-residents': 9 };
+const referenced=new Set();
+function checkFolders(nodes){
+ for(const folder of nodes){
+  assert.ok(folder.packs?.length||folder.folders?.length,'Empty compendium folder: '+folder.name);
+  for(const name of folder.packs??[]){
+   assert.ok(manifest.packs.some(p=>p.name===name)&&!referenced.has(name),'Invalid or duplicate pack: '+name);
+   referenced.add(name);
+  }
+  checkFolders(folder.folders??[]);
+ }
+}
+checkFolders(manifest.packFolders);
+assert.equal(referenced.size,manifest.packs.length);
 const scratch = fs.mkdtempSync(path.resolve('.build-'));
 expected['last-dawn'] = 1;
+expected['blood-tide'] = 6;
+const selected=process.argv[2];
+if(selected)assert.ok(manifest.packs.some(p=>p.name===selected),'Unknown pack');
 const assetPrefix = `modules/${manifest.id}/`;
 function validate(value) {
   if (typeof value === 'string') {
@@ -38,6 +54,7 @@ function stripKeys(v) {
 }
 try {
   for (const pack of manifest.packs) {
+    if(selected && pack.name!==selected)continue;
     const source = JSON.parse(fs.readFileSync(`packs-src/${pack.name}.json`, 'utf8'));
     if (pack.name === 'key-npcs') source.push(JSON.parse(fs.readFileSync('exports/majima.json', 'utf8')));
     const {docs,folders} = organizePack(pack,source);
@@ -58,7 +75,9 @@ try {
       keys(doc, {Actor:'actors',Item:'items',JournalEntry:'journal',Adventure:'adventures'}[pack.type]);
       fs.writeFileSync(path.join(src, doc._id + '.json'), JSON.stringify(doc));
     }
+    assert.ok(docs.length,'Empty pack: '+pack.name);
     for(const folder of folders){
+      assert.ok(docs.some(d=>d.folder===folder._id),'Empty folder: '+folder.name);
       assert.ok(!seen.has(folder._id));seen.add(folder._id);
       keys(folder,'folders');
       fs.writeFileSync(path.join(src, folder._id+'.json'),JSON.stringify(folder));

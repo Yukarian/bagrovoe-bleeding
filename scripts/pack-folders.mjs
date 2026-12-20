@@ -6,6 +6,7 @@ const rarities={common:'Обычные',uncommon:'Необычные',rare:'Ре
 export function category(pack,doc){
   if(pack==='last-dawn')return 'Подземелья Ортеса';
   if(['valkrein','world-items','key-npc-lore','player-subclasses'].includes(pack))return doc.flags[MOD].category;
+  if(pack==='blood-tide')return 'Три удара в глубине';
   if(pack==='westerholm-residents')return doc.flags[MOD].category;
   if(pack==='key-npcs')return doc.flags[MOD].category;
   if(pack==='suigu-residents')return doc.flags[MOD].district;

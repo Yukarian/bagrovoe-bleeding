@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="432" viewBox="0 0 144 144">
+ <defs><linearGradient id="skin" x2=".3" y2="1"><stop stop-color="#7df3ff"/><stop offset=".54" stop-color="#7df3ff"/><stop offset="1" stop-color="#464789"/></linearGradient><radialGradient id="sea"><stop stop-color="#464789"/><stop offset="1" stop-color="#071423"/></radialGradient></defs>
+ <circle cx="72" cy="72" r="70" fill="url(#sea)" stroke="#111825" stroke-width="3"/>
+ <circle cx="72" cy="72" r="65" fill="none" stroke="#7df3ff" stroke-width="2"/>
+ <circle cx="72" cy="72" r="60" fill="none" stroke="#464789" stroke-width="6" stroke-dasharray="26 3 2 3"/>
+ <path fill="#0d1837" d="M25 118Q13 83 30 42T75 18Q103 15 118 84L110 120Z"/>
+ <path fill="url(#skin)" d="M35 74 17 53 26 85 41 90 63 111 54 124 94 124 79 108 101 89 117 86 128 53 106 72 103 53 65 32Z"/>
+ <path fill="#193559" d="M37 60Q43 24 79 22T109 75Q78 31 37 71Zm4 15 20 4-8 5Zm58 0-20 4 8 5ZM62 94h18l-9 4Z"/>
+ <path fill="#fee8aa" d="m46 44 24 8 26-10-25 16Zm25 9 5 7-5 8-5-8Z"/><path d="M66 134 72 127 78 134 72 142Z" fill="#7df3ff"/></svg>

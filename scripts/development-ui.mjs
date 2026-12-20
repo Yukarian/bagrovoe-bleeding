@@ -38,7 +38,6 @@ export class DevelopmentApp extends ApplicationV2{
  }catch(e){ui.notifications.error(e.message);}finally{this.busy=false;await this.render({force:true});}}
 }
 let app;
-export function openDevelopment(id,tab='development'){if(tab==='events')return import('./village-events-ui.mjs').then(m=>m.openVillageEvents(id));app??=new DevelopmentApp();if(id)app.selected=id;app.tab=game.user.isGM?tab:'development';return app.render({force:true});}
+export function openDevelopment(id,tab='development'){if(!game.user.isGM)return;if(tab==='events')return import('./village-events-ui.mjs').then(m=>m.openVillageEvents(id));app??=new DevelopmentApp();if(id)app.selected=id;app.tab=game.user.isGM?tab:'development';return app.render({force:true});}
 export function refreshDevelopment(){if(app?.rendered&&!app.busy)void app.render({force:true});}
 for(const name of ['updateJournalEntry','createJournalEntry','deleteJournalEntry','createChatMessage','updateChatMessage'])Hooks.on(name,refreshDevelopment);
-Hooks.once('init',()=>game.settings.registerMenu(MOD,'development',{name:'Развитие поселений',label:'Открыть развитие',icon:'fa-solid fa-seedling',type:DevelopmentApp,restricted:false}));

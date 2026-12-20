@@ -1,0 +1,44 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {MOD} from '../scripts/bastion-vault.mjs';
+const gm={id:'gm',isGM:true},player={id:'u',name:'Ира',character:{id:'c'}};
+const users=[player,gm],actors=[];
+for(const list of [users,actors])list.get=id=>list.find(d=>d.id===id);
+users.activeGM=gm;
+const registered={};
+globalThis.Hooks={on:(k,fn)=>registered[k]=fn,once:(k,fn)=>registered[k]=fn};
+let tab;
+const hero={id:'c',type:'character',name:'Вея',system:{currency:{gp:12}},items:[],isOwner:true,testUserPermission:u=>u===player||u===gm,sheet:{render:async()=>{},changeTab:(name,group)=>tab=[name,group]}};
+const vault={id:'v',type:'group',system:{currency:{pp:0,gp:4,sp:0,cp:0}},items:[],getFlag:(_,key)=>key==='rosterIds'?['c']:[{name:'Ира',sheets:[{id:'c',name:'Вея',available:true,bastion:'Северная башня',rooms:['Сад']}]}]};
+actors.push(hero,vault);
+globalThis.game={user:player,users,actors,settings:{get:(mod,k)=>mod===MOD?'v':{enabled:true}}};
+const batches=[];
+globalThis.foundry={applications:{api:{ApplicationV2:class{},DialogV2:{}}},documents:{modifyBatch:async batch=>{
+ batches.push(batch);
+ for(const row of batch[0].updates)actors.get(row._id).system.currency.gp=row['system.currency.gp'];
+ return [[hero,vault],[{}]];
+}}};
+const {BastionApp}=await import('../scripts/bastion-ui.mjs');
+test('player sees rook, roster, bank and stock, opens primary sheet tab, no withdrawal',async()=>{
+ const controls={tokens:{tools:{}}};registered.getSceneControlButtons(controls);
+ assert.ok(controls.tokens.tools.ortesBastion);
+ const app=new BastionApp(),html=await app._renderHTML();
+ assert.match(html,/Северная башня/);
+ assert.equal((html.match(/data-money=/g)??[]).length,4);
+ assert.match(html,/data-money="gp" value="4"/);
+ assert.doesNotMatch(html,/Внести монеты|Выдать монеты|Лист склада|Выбрать героев|<select/);
+ await app.run('sheet','c');assert.deepEqual(tab,['bastion','primary']);
+});
+test('GM validates sender and serializes simultaneous edits of one currency',async()=>{
+ const errors=[],message=id=>({author:player,id,getFlag:(_,k)=>k==='vaultRequest'?{kind:'balance',key:'gp',previous:4,value:12}:null,update:async data=>errors.push(data.content)});
+ game.user=gm;
+ registered.createChatMessage(message('fake'),{},'someoneElse');
+ registered.createChatMessage(message('one'),{},'u');
+ registered.createChatMessage(message('two'),{},'u');
+ await new Promise(r=>setImmediate(r));
+ assert.equal(batches.length,1);
+ assert.equal(hero.system.currency.gp,12);
+ assert.equal(vault.system.currency.gp,12);
+ assert.equal(errors.length,1);
+ assert.match(errors[0],/изменилась/);
+});

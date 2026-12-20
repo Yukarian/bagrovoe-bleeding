@@ -1,3 +1,4 @@
+import {questWindow} from './westerholm-quest-ui.mjs';
 import {updateResidentProfiles} from './resident-profiles.mjs';
 import {adjustEconomyDialog} from './economy-dialog.mjs';
 import {correctWesterholm,WESTERHOLM_PAGE} from './westerholm-content.mjs';
@@ -170,12 +171,14 @@ export class VillageApp extends ApplicationV2{
  }
 }
 let app;
-function openVillages(){if(!game.user.isGM)return openDevelopment();app??=new VillageApp();return app.render({force:true});}
-Hooks.once('init',()=>{game.settings.registerMenu(MOD,'villages',{name:'Бастион Ортеса',label:'Открыть управление',hint:'Здания, жители, журнал и связь со штатными Оплотами D&D5e.',icon:'fa-solid fa-house-chimney',type:VillageApp,restricted:true});});
+const QuestApp=questWindow(commitVillage,openCalendar,id=>openDevelopment(id,'events'),
+ (cmd,id)=>cmd==='recover'?openDevelopment(id):new VillageApp().render({force:true}));
+function openVillages(){if(!game.user.isGM)return;app??=new QuestApp();return app.render({force:true});}
+Hooks.once('init',()=>game.settings.registerMenu(MOD,'villages',{name:'Вестерхольм',label:'Задания мастера',hint:'Просьбы жителей и процветание города.',icon:'fa-solid fa-book-open',type:QuestApp,restricted:true}));
 function refreshVillages(){if(app?.rendered&&!app.busy)void app.render({force:true});}
 Hooks.once('ready',async()=>{globalThis.OrtesWorld={...(globalThis.OrtesWorld??{}),openVillages};game.modules.get(MOD).api??={};game.modules.get(MOD).api.villages={open:openVillages,remove:deleteVillage};installBridge({commit:commitVillage,refresh:refreshVillages});installDevelopment({commit:commitVillage});installOrtesClock({commit:commitVillage,flush:async()=>{await flushDevelopment();await queue.catch(()=>{});},nativeAdvance:nativeFacilityAdvance,refresh:()=>{refreshVillages();refreshCalendar();refreshDevelopment();}});enableSimpleClock({advance:days=>advanceCalendar(days,{expected:publicClock().revision})});try{await ensureWesterholm();await ensurePrivateStorage();await bootClock();await refreshWesterholmContent();if(game.user.isGM&&game.users.activeGM?.id===game.user.id)await updateResidentProfiles([...game.actors]);if(game.user.isGM&&game.users.activeGM?.id===game.user.id)for(const d of settlementEntries().filter(d=>d.getFlag(MOD,'village')?.schema===3))await publishDevelopment(d,d.getFlag(MOD,'village'));refreshVillages();}catch(e){console.error('Ortes initialization',e);ui.notifications.error('Поселения: '+e.message);}});
 for(const event of ['createItem','updateItem','deleteItem','updateActor','deleteActor','updateJournalEntry','deleteJournalEntry'])Hooks.on(event,refreshVillages);
-Hooks.on('getSceneControlButtons',controls=>{if(controls.tokens)controls.tokens.tools.ortesVillage={name:'ortesVillage',title:'Мир Ортес — Бастион',icon:'fa-solid fa-house-chimney',order:100,button:true,visible:game.user.isGM,onChange:openVillages};});
+Hooks.on('getSceneControlButtons',controls=>{if(game.user.isGM&&controls.tokens)controls.tokens.tools.ortesQuests={name:'ortesQuests',title:'Вестерхольм — задания мастера',icon:'fa-solid fa-book-open',order:100,button:true,visible:game.user.isGM,onChange:openVillages};});
 
 export async function deleteVillage(id,expected){
  await flushDevelopment();

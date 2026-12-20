@@ -1,10 +1,10 @@
 {
   "id": "bagrovoe-bleeding",
   "title": "Мир Ортес",
-  "description": "Мир Ортес: Багровое Причастие, Железные Гончие, бестиарий, предметы, простое управление поселениями, общий календарь и штатные Оплоты D&D5e.",
-  "version": "6.23.0",
+  "description": "Мир Ортес: Багровое Причастие, Железные Гончие, бестиарий, предметы, задания Вестерхольма для ведущего, общий календарь и штатные Оплоты D&D5e.",
+  "version": "6.26.0",
   "compatibility": {
-    "minimum": "14.367",
+    "minimum": "14.369",
     "verified": "14"
   },
   "authors": [
@@ -23,6 +23,8 @@
     "scripts/expanded-spells.js",
     "scripts/spellbooks.js",
     "scripts/villages.js",
+    "scripts/bastion-ui.mjs",
+    "scripts/majima.mjs",
     "scripts/library.mjs",
     "scripts/key-npcs.mjs",
     "scripts/tower.mjs",
@@ -33,7 +35,9 @@
     "scripts/runic-rifle.mjs",
     "scripts/peace-domain.mjs",
     "scripts/npc-directory.mjs",
-    "scripts/blood-balance.mjs"
+    "scripts/npc-catalog.mjs",
+    "scripts/blood-balance.mjs",
+    "scripts/blood-tide.mjs"
   ],
   "relationships": {
     "systems": [
@@ -41,14 +45,14 @@
         "id": "dnd5e",
         "type": "system",
         "compatibility": {
-          "minimum": "6.0.6",
-          "verified": "6.0.6"
+          "minimum": "6.1.2",
+          "verified": "6.1.2"
         }
       }
     ]
   },
   "manifest": "https://github.com/Yukarian/bagrovoe-bleeding/releases/latest/download/module.json",
-  "download": "https://github.com/Yukarian/bagrovoe-bleeding/releases/download/v6.23.0/bagrovoe-bleeding.zip",
+  "download": "https://github.com/Yukarian/bagrovoe-bleeding/releases/download/v6.26.0/bagrovoe-bleeding.zip",
   "url": "https://github.com/Yukarian/bagrovoe-bleeding",
   "packs": [
     {
@@ -229,6 +233,19 @@
         "ASSISTANT": "OWNER",
         "GAMEMASTER": "OWNER"
       }
+    },
+    {
+      "name": "blood-tide",
+      "label": "Кровавый прилив — Три удара в глубине",
+      "path": "packs/blood-tide",
+      "type": "Actor",
+      "system": "dnd5e",
+      "ownership": {
+        "PLAYER": "NONE",
+        "TRUSTED": "NONE",
+        "ASSISTANT": "OWNER",
+        "GAMEMASTER": "OWNER"
+      }
     }
   ],
   "packFolders": [
@@ -247,7 +264,8 @@
             "suigu-residents",
             "key-npcs",
             "actors",
-            "iron-hounds"
+            "iron-hounds",
+            "blood-tide"
           ]
         },
         {

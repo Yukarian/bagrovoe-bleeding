@@ -1,3 +1,4 @@
+import {markEvents} from '../scripts/village-event-catalog.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {freshVillage} from '../scripts/village-model.mjs';
@@ -16,8 +17,8 @@ test('Morkant confirms once; reload and journal deletion do not restore his visi
  pending(s,'morkant-arrival',2);assert.throws(()=>decideDevelopmentEvent(s,'morkant-arrival:2','apply',2),/Лимит/);
 });
 test('merchant limit can be increased, disabled and made unlimited without clearing counts',()=>{
- let s=fresh();for(let n=1;n<=3;n++){assert.equal(eligible(s,definition('valkrein-visit')),true);s=decideDevelopmentEvent(s,pending(s,'valkrein-visit',n),'apply',n);}
- assert.equal(eligible(s,definition('valkrein-visit')),false);s=setEventLimit(s,'valkrein-visit',4);assert.equal(eligible(s,definition('valkrein-visit')),true);
+ let s=fresh();for(let n=1;n<=3;n++){if(n>1)s=markEvents(s,'none');assert.equal(eligible(s,definition('valkrein-visit')),true);s=decideDevelopmentEvent(s,pending(s,'valkrein-visit',n),'apply',n);}
+ assert.equal(eligible(s,definition('valkrein-visit')),false);s=markEvents(s,'none');s=setEventLimit(s,'valkrein-visit',4);assert.equal(eligible(s,definition('valkrein-visit')),true);
  s=setEventLimit(s,'valkrein-visit',0);assert.equal(eligible(s,definition('valkrein-visit')),false);s=setEventLimit(s,'valkrein-visit',-1);assert.equal(eventLimit(s,definition('valkrein-visit')),null);assert.equal(eventCount(s,'valkrein-visit'),3);
  for(const n of [-2,1000,1.5,NaN])assert.throws(()=>setEventLimit(s,'valkrein-visit',n));assert.throws(()=>setEventLimit(s,'missing',3));
 });
@@ -34,7 +35,7 @@ test('calendar selection respects disabled/exhausted visits and 60-day cooldown'
  s.eventSettings.mode='legacy';s=advanceDevelopment(s,7,0,die=>die===20?20:1);assert.equal(s.developmentEvents.length,1);assert.equal(s.developmentEvents[0].eventKey,'morkant-arrival');s=decideDevelopmentEvent(s,s.developmentEvents[0].id,'apply',14);
  s=advanceDevelopment(s,140,7,die=>die===20?20:1);assert.equal(s.developmentEvents.length,0);
  s=setEventLimit(s,'valkrein-visit',-1);s=advanceDevelopment(s,14,s.calendarDay,die=>die===20?18:1);s=decideDevelopmentEvent(s,s.developmentEvents[0].id,'apply',s.calendarDay);
- s=advanceDevelopment(s,42,s.calendarDay,die=>die===20?18:1);assert.equal(s.developmentEvents.length,0);s=advanceDevelopment(s,14,s.calendarDay,die=>die===20?18:1);assert.equal(s.developmentEvents.length,1);
+ s=markEvents(s,'none');s=advanceDevelopment(s,42,s.calendarDay,die=>die===20?18:1);assert.equal(s.developmentEvents.length,0);s=advanceDevelopment(s,14,s.calendarDay,die=>die===20?18:1);assert.equal(s.developmentEvents.length,1);
 });
 test('failed resource consequence does not consume occurrence; state never leaks publicly',()=>{
  let s=fresh();s=setEventLimit(s,'lost-coins',1);s.economy.treasury=0;const id=pending(s,'lost-coins');assert.throws(()=>decideDevelopmentEvent(s,id,'apply',1),/полной суммы/);assert.equal(eventCount(s,'lost-coins'),0);

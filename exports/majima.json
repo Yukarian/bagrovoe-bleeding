@@ -12,7 +12,7 @@
     },
     "abilities": {
       "str": {
-        "value": 4,
+        "value": 6,
         "proficient": 0,
         "max": null,
         "check": {
@@ -38,7 +38,7 @@
         }
       },
       "dex": {
-        "value": 12,
+        "value": 14,
         "proficient": 0,
         "max": null,
         "check": {
@@ -64,7 +64,7 @@
         }
       },
       "con": {
-        "value": 12,
+        "value": 14,
         "proficient": 0,
         "max": null,
         "check": {
@@ -116,7 +116,7 @@
         }
       },
       "wis": {
-        "value": 12,
+        "value": 14,
         "proficient": 0,
         "max": null,
         "check": {
@@ -373,7 +373,7 @@
           "max": null,
           "mode": 0
         },
-        "value": 0,
+        "value": 1,
         "bonuses": {
           "passive": ""
         }
@@ -448,7 +448,7 @@
         "hover": false,
         "ignoredDifficultTerrain": [],
         "speeds": {
-          "walk": "25"
+          "walk": "30"
         }
       },
       "attunement": {
@@ -479,7 +479,7 @@
         "value": null
       },
       "ac": {
-        "flat": 13,
+        "flat": 14,
         "calcs": [
           "natural"
         ],
@@ -490,11 +490,11 @@
         "spent": 0
       },
       "hp": {
-        "value": 18,
-        "max": 18,
+        "value": 22,
+        "max": 22,
         "temp": null,
         "tempmax": null,
-        "formula": "4d6 + 4",
+        "formula": "4d6 + 8",
         "dt": null
       },
       "death": {
@@ -516,13 +516,13 @@
     },
     "details": {
       "biography": {
-        "value": "<h1>Маджима</h1><p>Небольшое пробуждённое растение, путешествующее вместе с героями. Он остаётся скорее питомцем и спутником, чем полноценным боевым NPC.</p><h2>Опасность 1/4</h2><p>На этой стадии Маджима научился немного лучше защищаться, царапаться ветвями и ненадолго цепляться за ноги противника.</p>",
-        "public": ""
+        "public": "<p>Маджима — маленький пробуждённый пальмокактус. В дороге он цепляется корнями за рюкзак, а на привалах ищет самое солнечное место. При виде огня прячется за спутниками.</p>",
+        "value": "<p>Маджима защищает спутников, задерживая преследователей побегами. Вблизи он бьёт острыми ветками и отступает за спины друзей. Кора защищает от колющего урона, но сухие ветви легко загораются.</p>"
       },
       "alignment": "Нейтральное",
-      "ideal": "",
-      "bond": "",
-      "flaw": "",
+      "ideal": "Тянуться к свету даже в тёмных местах.",
+      "bond": "Не бросает тех, кто поливал его в засуху.",
+      "flaw": "Боится открытого огня.",
       "race": null,
       "type": {
         "value": "plant",
@@ -538,7 +538,7 @@
         ],
         "custom": ""
       },
-      "cr": 0.25,
+      "cr": 0.5,
       "treasure": {
         "value": []
       }
@@ -803,7 +803,7 @@
             "sort": 0,
             "activation": {
               "type": "action",
-              "value": null,
+              "value": 1,
               "override": false,
               "condition": ""
             },
@@ -811,7 +811,7 @@
               "scaling": {
                 "allowed": false
               },
-              "spellSlot": true,
+              "spellSlot": false,
               "targets": []
             },
             "description": {
@@ -868,16 +868,16 @@
               "critical": {
                 "bonus": ""
               },
-              "includeBase": true,
+              "includeBase": false,
               "parts": [
                 {
                   "custom": {
                     "enabled": false,
                     "formula": ""
                   },
-                  "number": 1,
-                  "denomination": 8,
-                  "bonus": "1",
+                  "number": 2,
+                  "denomination": 6,
+                  "bonus": "@mod",
                   "types": [
                     "slashing"
                   ],
@@ -888,7 +888,7 @@
                 }
               ]
             },
-            "name": "",
+            "name": "Разрывание",
             "img": null,
             "flags": {},
             "visibility": {
@@ -906,10 +906,10 @@
           "max": ""
         },
         "description": {
-          "value": "<p><strong>Рукопашная атака оружием:</strong> +3 к попаданию, досягаемость 5 футов, одна цель. <strong>Попадание:</strong> 1к8 + 1 рубящего урона.</p>",
+          "value": "<p><strong>Рукопашная атака оружием.</strong> +4 к попаданию, досягаемость 5 футов, одна цель. При попадании цель получает 9 (2к6 + 2) рубящего урона.</p>",
           "chat": "<p>Маджима яростно царапает цель ветвями!</p>"
         },
-        "identifier": "predmet",
+        "identifier": "majima-rend",
         "source": {
           "revision": 1,
           "rules": "2024"
@@ -957,6 +957,9 @@
             "activity": [],
             "effect": []
           }
+        },
+        "bagrovoe-bleeding": {
+          "majimaSkill": "majima-rend"
         }
       },
       "_stats": {
@@ -987,7 +990,7 @@
             "sort": 0,
             "activation": {
               "type": "action",
-              "value": null,
+              "value": 1,
               "override": false,
               "condition": ""
             },
@@ -995,7 +998,7 @@
               "scaling": {
                 "allowed": false
               },
-              "spellSlot": true,
+              "spellSlot": false,
               "targets": [
                 {
                   "type": "itemUses",
@@ -1027,7 +1030,7 @@
               "override": false,
               "units": "ft",
               "special": "",
-              "value": "5"
+              "value": "15"
             },
             "target": {
               "template": {
@@ -1051,7 +1054,24 @@
               "max": ""
             },
             "damage": {
-              "parts": [],
+              "parts": [
+                {
+                  "custom": {
+                    "enabled": false,
+                    "formula": ""
+                  },
+                  "number": 2,
+                  "denomination": 6,
+                  "bonus": "",
+                  "types": [
+                    "bludgeoning"
+                  ],
+                  "scaling": {
+                    "number": 1
+                  },
+                  "modifiers": []
+                }
+              ],
               "onSave": "none"
             },
             "save": {
@@ -1060,7 +1080,7 @@
               ],
               "dc": {
                 "calculation": "",
-                "formula": "11"
+                "formula": "12"
               },
               "visible": true,
               "bonus": ""
@@ -1085,13 +1105,13 @@
               "type": "recoverAll"
             }
           ],
-          "max": "1"
+          "max": "2"
         },
         "description": {
-          "value": "<p><strong>1/долгий отдых, действие.</strong> Маджима обвивает ноги существа в пределах 5 футов. Цель совершает спасбросок Силы СЛ 11. При провале её скорость уменьшается на 10 футов до начала следующего хода Маджимы.</p>",
+          "value": "<p><strong>Действие, дважды за продолжительный отдых.</strong> Одно существо в пределах 15 футов совершает спасбросок Силы Сл 12. При провале оно получает 7 (2к6) дробящего урона, а его скорость ходьбы уменьшается на 10 футов до начала следующего хода Маджимы. При успехе ничего не происходит.</p>",
           "chat": ""
         },
-        "identifier": "61262d79f08849b6",
+        "identifier": "majima-roots",
         "source": {
           "revision": 1,
           "rules": "2024",
@@ -1122,7 +1142,7 @@
           "system": {
             "changes": [
               {
-                "key": "system.attributes.movement.walk",
+                "key": "system.attributes.movement.speeds.walk",
                 "value": -10,
                 "priority": 20,
                 "type": "add",
@@ -1197,6 +1217,9 @@
             "activity": [],
             "effect": []
           }
+        },
+        "bagrovoe-bleeding": {
+          "majimaSkill": "majima-roots"
         }
       },
       "_stats": {
@@ -1227,7 +1250,7 @@
             "sort": 0,
             "activation": {
               "type": "bonus",
-              "value": null,
+              "value": 1,
               "override": false,
               "condition": ""
             },
@@ -1235,7 +1258,7 @@
               "scaling": {
                 "allowed": false
               },
-              "spellSlot": true,
+              "spellSlot": false,
               "targets": []
             },
             "description": {
@@ -1299,10 +1322,10 @@
           "max": ""
         },
         "description": {
-          "value": "<p><strong>Бонусное действие.</strong> Маджима совершает Отход (Disengage). Это позволяет ему быть полезным рядом с героями, но не превращает его в полноценного бойца.</p>",
+          "value": "<p>Маджима может совершить Отход бонусным действием.</p>",
           "chat": ""
         },
-        "identifier": "547c9d016cf242ad",
+        "identifier": "majima-step",
         "source": {
           "revision": 1,
           "rules": "2024",
@@ -1333,6 +1356,9 @@
             "activity": [],
             "effect": []
           }
+        },
+        "bagrovoe-bleeding": {
+          "majimaSkill": "majima-step"
         }
       },
       "_stats": {
@@ -1358,7 +1384,8 @@
   },
   "flags": {
     "bagrovoe-bleeding": {
-      "category": "Спутники героев"
+      "category": "Спутники героев",
+      "majimaRevision": 2
     }
   },
   "_stats": {

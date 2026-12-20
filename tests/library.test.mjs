@@ -29,3 +29,12 @@ test('worlds with layout version 2 receive the new house and artifact folders on
  const n=h.folders.length;await h.ctx.configureLibrary();assert.equal(h.folders.length,n);
 });
 test('every shipped pack denies PLAYER and TRUSTED',()=>{for(const p of manifest.packs){assert.equal(p.ownership.PLAYER,'NONE');assert.equal(p.ownership.TRUSTED,'NONE');}});
+
+test('Foundry 14 Set metadata and missing packs cannot create empty sections',async()=>{
+ const h=harness();
+ const m=h.ctx.game.modules.get(manifest.id);
+ h.ctx.game.modules.set(m.id,{...m,packs:new Set(m.packs),packFolders:new Set([...m.packFolders,{name:'Missing',packs:new Set(['absent'])}])});
+ await h.ctx.configureLibrary();
+ assert.ok(!h.folders.some(f=>f.name==='Missing'));
+ assert.equal(h.writes.length,m.packs.length);
+});

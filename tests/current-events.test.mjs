@@ -1,3 +1,4 @@
+import {markEvents} from '../scripts/village-event-catalog.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {freshVillage} from '../scripts/village-model.mjs';
@@ -60,7 +61,7 @@ test('one check per week including long advances, no early or retroactive checks
 });
 test('Valkrein switches to messenger after three completed visits, skipped visit does not count',()=>{
  let s=fresh();s=requestEvent(s,'valkrein-visit',0);s=decideDevelopmentEvent(s,s.developmentEvents[0].id,'skip',0);assert.equal(eventDefinitions(s).find(e=>e.id==='valkrein-visit').continuation,undefined);
- for(let n=0;n<3;n++){s=requestEvent(s,'valkrein-visit',n);s=decideDevelopmentEvent(s,s.developmentEvents[0].id,'apply',n);}
+ for(let n=0;n<3;n++){if(n)s=markEvents(s,'none');s=requestEvent(s,'valkrein-visit',n);s=decideDevelopmentEvent(s,s.developmentEvents[0].id,'apply',n);}
  assert.match(eventDefinitions(s).find(e=>e.id==='valkrein-visit').title,/Посыльный/);
 });
 

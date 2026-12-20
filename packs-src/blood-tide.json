@@ -1,0 +1,3334 @@
+[
+  {
+    "_id": "f80e42ba0f3ecdd1",
+    "name": "Варраш Костолом",
+    "type": "npc",
+    "img": "modules/bagrovoe-bleeding/assets/blood-tide/baron.svg",
+    "folder": null,
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "bagrovoe-bleeding": {
+        "category": "Сахуагины · барон",
+        "tideRole": "baron"
+      }
+    },
+    "system": {
+      "source": {
+        "rules": "2024",
+        "revision": 1,
+        "book": "MM 2025 · Мир Ортес"
+      },
+      "abilities": {
+        "str": {
+          "value": 19,
+          "proficient": 0
+        },
+        "dex": {
+          "value": 15,
+          "proficient": 1
+        },
+        "con": {
+          "value": 16,
+          "proficient": 1
+        },
+        "int": {
+          "value": 14,
+          "proficient": 0
+        },
+        "wis": {
+          "value": 13,
+          "proficient": 1
+        },
+        "cha": {
+          "value": 17,
+          "proficient": 0
+        }
+      },
+      "skills": {
+        "prc": {
+          "value": 2,
+          "ability": "wis"
+        }
+      },
+      "details": {
+        "cr": 5,
+        "type": {
+          "value": "fiend",
+          "subtype": "сахуагин"
+        },
+        "alignment": "Законно-злой",
+        "biography": {
+          "public": "<p>Четырёхрукий сахуагин с бронзовыми кольцами в челюсти. На груди висят высушенные плавники тритонов.</p>",
+          "value": "<p>Четырёхрукий сахуагин с бронзовыми кольцами в челюсти. На груди висят высушенные плавники тритонов.</p><h3>Три удара в глубине</h3><p>Командует охотой. Карраш обещал ему награду за живых пленников. Перекрывает подход к якорю, атакует отделившихся от группы. При 25 хитах или меньше и потере хотя бы двух сахуагинов отступает к логову. Выживший Варраш может предупредить Карраша.</p><p>Ключ от цепей Сайры, карта Вестерхольма с отметкой Оплота, трезубец (75 зм), нагрудник (200 зм), 2 чёрные жемчужины по 100 зм, 2 браслета по 25 зм.</p>"
+        }
+      },
+      "attributes": {
+        "ac": {
+          "flat": 16,
+          "calcs": [
+            "natural"
+          ]
+        },
+        "hp": {
+          "max": 76,
+          "value": 76,
+          "formula": "9d10 + 27",
+          "temp": 0
+        },
+        "init": {
+          "roll": {
+            "bonus": "3"
+          }
+        },
+        "movement": {
+          "units": "ft",
+          "speeds": {
+            "walk": "30",
+            "swim": "50"
+          }
+        },
+        "senses": {
+          "units": "ft",
+          "ranges": {
+            "darkvision": 120
+          }
+        }
+      },
+      "traits": {
+        "size": "lg",
+        "dr": {
+          "value": [
+            "acid",
+            "cold"
+          ]
+        },
+        "languages": {
+          "value": [],
+          "custom": "Сахуагинский"
+        },
+        "important": true
+      }
+    },
+    "prototypeToken": {
+      "name": "Варраш Костолом",
+      "actorLink": false,
+      "width": 2,
+      "height": 2,
+      "depth": 2,
+      "disposition": -1,
+      "displayName": 20,
+      "displayBars": 20,
+      "bar1": {
+        "attribute": "attributes.hp"
+      },
+      "appendNumber": false,
+      "texture": {
+        "src": "modules/bagrovoe-bleeding/assets/blood-tide/baron.svg",
+        "fit": "contain"
+      },
+      "sight": {
+        "enabled": false
+      },
+      "flags": {
+        "dnd5e": {
+          "lockSize": false,
+          "lockScale": false
+        }
+      }
+    },
+    "items": [
+      {
+        "_id": "8c37268401892e7b",
+        "name": "Кровавое безумие",
+        "type": "feat",
+        "img": "icons/svg/blood.svg",
+        "sort": 100000,
+        "flags": {
+          "bagrovoe-bleeding": {
+            "tide": "frenzy"
+          }
+        },
+        "effects": [],
+        "system": {
+          "source": {
+            "rules": "2024",
+            "revision": 1,
+            "book": "MM 2025 · Мир Ортес"
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "identifier": "tide-baron-frenzy",
+          "description": {
+            "value": "<p>Сахуагин совершает броски атаки с преимуществом, если текущее количество хитов цели меньше её максимума хитов.</p>",
+            "chat": ""
+          },
+          "uses": {
+            "spent": 0,
+            "max": "",
+            "recovery": []
+          },
+          "activities": {}
+        }
+      },
+      {
+        "_id": "278949bd32f14b59",
+        "name": "Ограниченная земноводность",
+        "type": "feat",
+        "img": "modules/bagrovoe-bleeding/assets/blood-tide/baron.svg",
+        "sort": 200000,
+        "flags": {
+          "bagrovoe-bleeding": {
+            "tide": "amphibious"
+          }
+        },
+        "effects": [],
+        "system": {
+          "source": {
+            "rules": "2024",
+            "revision": 1,
+            "book": "MM 2025 · Мир Ортес"
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "identifier": "tide-baron-amphibious",
+          "description": {
+            "value": "<p>Сахуагин дышит воздухом и водой. Чтобы не задохнуться на суше, он должен погружаться в воду хотя бы раз в 4 часа.</p>",
+            "chat": ""
+          },
+          "uses": {
+            "spent": 0,
+            "max": "",
+            "recovery": []
+          },
+          "activities": {}
+        }
+      },
+      {
+        "_id": "e3253b0ecf7a3676",
+        "name": "След проклятой крови",
+        "type": "feat",
+        "img": "modules/bagrovoe-bleeding/assets/blood-tide/baron.svg",
+        "sort": 300000,
+        "flags": {
+          "bagrovoe-bleeding": {
+            "tide": "sense"
+          }
+        },
+        "effects": [],
+        "system": {
+          "source": {
+            "rules": "2024",
+            "revision": 1,
+            "book": "MM 2025 · Мир Ортес"
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "identifier": "tide-baron-sense",
+          "description": {
+            "value": "<p>Сахуагин знает местоположение каждого существа в пределах 120 футов от себя, на которое действует проклятие от Крови исчадия Варраша. Преграды не мешают этому чувству.</p>",
+            "chat": ""
+          },
+          "uses": {
+            "spent": 0,
+            "max": "",
+            "recovery": []
+          },
+          "activities": {
+            "31aa5118dff0ebd6": {
+              "_id": "31aa5118dff0ebd6",
+              "name": "След проклятой крови",
+              "type": "utility",
+              "flags": {
+                "bagrovoe-bleeding": {
+                  "tide": "sense"
+                }
+              },
+              "img": "modules/bagrovoe-bleeding/assets/blood-tide/baron.svg",
+              "activation": {
+                "type": "special",
+                "value": 1
+              },
+              "consumption": {
+                "targets": [],
+                "spellSlot": false
+              },
+              "uses": {
+                "spent": 0,
+                "max": "",
+                "recovery": []
+              },
+              "range": {
+                "value": "120",
+                "units": "ft"
+              },
+              "duration": {
+                "units": "inst"
+              },
+              "effects": [],
+              "target": {
+                "affects": {
+                  "type": "",
+                  "count": ""
+                },
+                "template": {
+                  "type": ""
+                },
+                "prompt": false
+              }
+            }
+          }
+        }
+      },
+      {
+        "_id": "069805210eb855f4",
+        "name": "Акулья телепатия",
+        "type": "feat",
+        "img": "icons/creatures/fish/fish-shark-swimming.webp",
+        "sort": 400000,
+        "flags": {
+          "bagrovoe-bleeding": {
+            "tide": "command"
+          }
+        },
+        "effects": [],
+        "system": {
+          "source": {
+            "rules": "2024",
+            "revision": 1,
+            "book": "MM 2025 · Мир Ортес"
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "identifier": "tide-baron-command",
+          "description": {
+            "value": "<p>Сахуагин телепатически отдаёт приказы одной или нескольким акулам в пределах 120 футов от себя. Акула подчиняется приказу, пока находится в пределах этой дистанции и отдающий приказ сахуагин не находится в состоянии «Недееспособный».</p>",
+            "chat": ""
+          },
+          "uses": {
+            "spent": 0,
+            "max": "",
+            "recovery": []
+          },
+          "activities": {
+            "70c074e34bc9b230": {
+              "_id": "70c074e34bc9b230",
+              "name": "Акулья телепатия",
+              "type": "utility",
+              "flags": {
+                "bagrovoe-bleeding": {
+                  "tide": "command"
+                }
+              },
+              "img": "icons/creatures/fish/fish-shark-swimming.webp",
+              "activation": {
+                "type": "special",
+                "value": 1
+              },
+              "consumption": {
+                "targets": [],
+                "spellSlot": false
+              },
+              "uses": {
+                "spent": 0,
+                "max": "",
+                "recovery": []
+              },
+              "range": {
+                "value": "120",
+                "units": "ft"
+              },
+              "duration": {
+                "units": "inst"
+              },
+              "effects": [],
+              "target": {
+                "affects": {
+                  "type": "",
+                  "count": ""
+                },
+                "template": {
+                  "type": ""
+                },
+                "prompt": false
+              }
+            }
+          }
+        }
+      },
+      {
+        "_id": "19c4fb9dc0470b4b",
+        "name": "Мультиатака",
+        "type": "feat",
+        "img": "modules/bagrovoe-bleeding/assets/blood-tide/baron.svg",
+        "sort": 500000,
+        "flags": {
+          "bagrovoe-bleeding": {
+            "tide": "multi"
+          }
+        },
+        "effects": [],
+        "system": {
+          "source": {
+            "rules": "2024",
+            "revision": 1,
+            "book": "MM 2025 · Мир Ортес"
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "identifier": "tide-baron-multi",
+          "description": {
+            "value": "<p>Варраш совершает три атаки трезубцем в ближнем или дальнем бою в любой комбинации.</p>",
+            "chat": ""
+          },
+          "uses": {
+            "spent": 0,
+            "max": "",
+            "recovery": []
+          },
+          "activities": {
+            "34a3fa5e50f9e888": {
+              "_id": "34a3fa5e50f9e888",
+              "name": "Мультиатака",
+              "type": "utility",
+              "flags": {
+                "bagrovoe-bleeding": {
+                  "tide": "multi"
+                }
+              },
+              "img": "modules/bagrovoe-bleeding/assets/blood-tide/baron.svg",
+              "activation": {
+                "type": "action",
+                "value": 1
+              },
+              "consumption": {
+                "targets": [],
+                "spellSlot": false
+              },
+              "uses": {
+                "spent": 0,
+                "max": "",
+                "recovery": []
+              },
+              "range": {
+                "units": "self"
+              },
+              "duration": {
+                "units": "inst"
+              },
+              "effects": [],
+              "target": {
+                "affects": {
+                  "type": "",
+                  "count": ""
+                },
+                "template": {
+                  "type": ""
+                },
+                "prompt": false
+              }
+            }
+          }
+        }
+      },
+      {
+        "_id": "c9cd166d4a029f25",
+        "name": "Трезубец из чёрного коралла",
+        "type": "feat",
+        "img": "icons/weapons/polearms/trident-silver-blue.webp",
+        "sort": 600000,
+        "flags": {
+          "bagrovoe-bleeding": {
+            "tide": "trident"
+          }
+        },
+        "effects": [],
+        "system": {
+          "source": {
+            "rules": "2024",
+            "revision": 1,
+            "book": "MM 2025 · Мир Ортес"
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "identifier": "tide-baron-trident",
+          "description": {
+            "value": "<p><em>Рукопашная атака.</em> +7 к попаданию, досягаемость 5 футов, одна цель. <em>Попадание.</em> 13 (2к8 + 4) колющего урона.</p>",
+            "chat": ""
+          },
+          "uses": {
+            "spent": 0,
+            "max": "",
+            "recovery": []
+          },
+          "activities": {
+            "7db1f4038297531a": {
+              "_id": "7db1f4038297531a",
+              "name": "Трезубец из чёрного коралла",
+              "type": "attack",
+              "flags": {
+                "bagrovoe-bleeding": {
+                  "tide": "trident"
+                }
+              },
+              "img": "icons/weapons/polearms/trident-silver-blue.webp",
+              "activation": {
+                "type": "action",
+                "value": 1
+              },
+              "consumption": {
+                "targets": [],
+                "spellSlot": false
+              },
+              "uses": {
+                "spent": 0,
+                "max": "",
+                "recovery": []
+              },
+              "range": {
+                "value": "5",
+                "units": "ft"
+              },
+              "duration": {
+                "units": "inst"
+              },
+              "effects": [],
+              "target": {
+                "affects": {
+                  "type": "creatureOrObject",
+                  "count": "1"
+                },
+                "template": {
+                  "type": ""
+                },
+                "prompt": false
+              },
+              "attack": {
+                "type": {
+                  "value": "melee",
+                  "classification": "weapon"
+                },
+                "ability": "str",
+                "bonus": "",
+                "flat": false
+              },
+              "damage": {
+                "includeBase": false,
+                "parts": [
+                  {
+                    "number": 2,
+                    "denomination": 8,
+                    "bonus": "@mod",
+                    "types": [
+                      "piercing"
+                    ],
+                    "custom": {
+                      "enabled": false
+                    },
+                    "modifiers": []
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "_id": "ae7e2dbefc4d559f",
+        "name": "Бросок трезубца",
+        "type": "feat",
+        "img": "icons/weapons/thrown/throwing-trident-steel.webp",
+        "sort": 700000,
+        "flags": {
+          "bagrovoe-bleeding": {
+            "tide": "throw"
+          }
+        },
+        "effects": [],
+        "system": {
+          "source": {
+            "rules": "2024",
+            "revision": 1,
+            "book": "MM 2025 · Мир Ортес"
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "identifier": "tide-baron-throw",
+          "description": {
+            "value": "<p><em>Дальнобойная атака.</em> +7 к попаданию, дистанция 20/60 футов, одна цель. Под водой Варраш совершает бросок атаки с помехой и не может поразить цель за пределами 20 футов. <em>Попадание.</em> 13 (2к8 + 4) колющего урона.</p>",
+            "chat": ""
+          },
+          "uses": {
+            "spent": 0,
+            "max": "",
+            "recovery": []
+          },
+          "activities": {
+            "b6b4b4ba9488cf54": {
+              "_id": "b6b4b4ba9488cf54",
+              "name": "Бросок трезубца",
+              "type": "attack",
+              "flags": {
+                "bagrovoe-bleeding": {
+                  "tide": "throw"
+                }
+              },
+              "img": "icons/weapons/thrown/throwing-trident-steel.webp",
+              "activation": {
+                "type": "action",
+                "value": 1
+              },
+              "consumption": {
+                "targets": [],
+                "spellSlot": false
+              },
+              "uses": {
+                "spent": 0,
+                "max": "",
+                "recovery": []
+              },
+              "range": {
+                "value": "20",
+                "units": "ft",
+                "long": "60"
+              },
+              "duration": {
+                "units": "inst"
+              },
+              "effects": [],
+              "target": {
+                "affects": {
+                  "type": "creatureOrObject",
+                  "count": "1"
+                },
+                "template": {
+                  "type": ""
+                },
+                "prompt": false
+              },
+              "attack": {
+                "type": {
+                  "value": "ranged",
+                  "classification": "weapon"
+                },
+                "ability": "str",
+                "bonus": "",
+                "flat": false
+              },
+              "damage": {
+                "includeBase": false,
+                "parts": [
+                  {
+                    "number": 2,
+                    "denomination": 8,
+                    "bonus": "@mod",
+                    "types": [
+                      "piercing"
+                    ],
+                    "custom": {
+                      "enabled": false
+                    },
+                    "modifiers": []
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "_id": "ab9f034b0b886c98",
+        "name": "Кровь исчадия",
+        "type": "feat",
+        "img": "icons/svg/blood.svg",
+        "sort": 800000,
+        "flags": {
+          "bagrovoe-bleeding": {
+            "tide": "blood"
+          }
+        },
+        "effects": [],
+        "system": {
+          "source": {
+            "rules": "2024",
+            "revision": 1,
+            "book": "MM 2025 · Мир Ортес"
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "identifier": "tide-baron-blood",
+          "description": {
+            "value": "<p><em>Условие.</em> Варраш получает колющий или рубящий урон.</p><p><em>Ответ.</em> Варраш обрызгивает кровью существ по своему выбору в пределах 5 футов от себя. Каждая цель совершает спасбросок Телосложения СЛ 14. При провале цель получает 10 (3к6) урона кислотой и подвергается проклятию до окончания своего следующего короткого или продолжительного отдыха.</p><p>Пока действует проклятие, все скорости цели уменьшаются на 10 футов, цель не получает преимуществ от состояния «Невидимый», а исчадия в пределах 120 футов от неё знают её местоположение даже сквозь преграды.</p>",
+            "chat": ""
+          },
+          "uses": {
+            "spent": 0,
+            "max": "",
+            "recovery": []
+          },
+          "activities": {
+            "a6f741473757c566": {
+              "_id": "a6f741473757c566",
+              "name": "Кровь исчадия",
+              "type": "utility",
+              "flags": {
+                "bagrovoe-bleeding": {
+                  "tide": "blood"
+                }
+              },
+              "img": "icons/svg/blood.svg",
+              "activation": {
+                "type": "reaction",
+                "value": 1
+              },
+              "consumption": {
+                "targets": [],
+                "spellSlot": false
+              },
+              "uses": {
+                "spent": 0,
+                "max": "",
+                "recovery": []
+              },
+              "range": {
+                "value": "5",
+                "units": "ft"
+              },
+              "duration": {
+                "units": "inst"
+              },
+              "effects": [],
+              "target": {
+                "affects": {
+                  "type": "",
+                  "count": ""
+                },
+                "template": {
+                  "type": ""
+                },
+                "prompt": false
+              }
+            }
+          }
+        }
+      }
+    ],
+    "effects": []
+  },
+  {
+    "_id": "6cf94caa35162561",
+    "name": "Сахуагин-гарпунщик",
+    "type": "npc",
+    "img": "modules/bagrovoe-bleeding/assets/blood-tide/harpooner.svg",
+    "folder": null,
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "bagrovoe-bleeding": {
+        "category": "Сахуагины · охотничий отряд",
+        "tideRole": "harpooner"
+      }
+    },
+    "system": {
+      "source": {
+        "rules": "2024",
+        "revision": 1,
+        "book": "Мир Ортес"
+      },
+      "abilities": {
+        "str": {
+          "value": 16,
+          "proficient": 0
+        },
+        "dex": {
+          "value": 14,
+          "proficient": 0
+        },
+        "con": {
+          "value": 16,
+          "proficient": 0
+        },
+        "int": {
+          "value": 10,
+          "proficient": 0
+        },
+        "wis": {
+          "value": 14,
+          "proficient": 0
+        },
+        "cha": {
+          "value": 8,
+          "proficient": 0
+        }
+      },
+      "skills": {
+        "prc": {
+          "value": 1,
+          "ability": "wis"
+        }
+      },
+      "details": {
+        "cr": 2,
+        "type": {
+          "value": "fiend",
+          "subtype": "сахуагин"
+        },
+        "alignment": "Законно-злой",
+        "biography": {
+          "public": "<p>На запястье охотника закреплена катушка с плетёным тросом. Наконечник гарпуна выточен из тёмной кости.</p>",
+          "value": "<p>На запястье охотника закреплена катушка с плетёным тросом. Наконечник гарпуна выточен из тёмной кости.</p><h3>Три удара в глубине</h3><p>Два охотника прячутся на разных высотах, в 30 и 25 футах над дном. Утаскивают разных жертв к акулам. При сближении используют копья.</p><p>Зазубренный гарпун с катушкой и костяное копьё.</p>"
+        }
+      },
+      "attributes": {
+        "ac": {
+          "flat": 14,
+          "calcs": [
+            "natural"
+          ]
+        },
+        "hp": {
+          "max": 45,
+          "value": 45,
+          "formula": "6d8 + 18",
+          "temp": 0
+        },
+        "init": {
+          "roll": {
+            "bonus": ""
+          }
+        },
+        "movement": {
+          "units": "ft",
+          "speeds": {
+            "walk": "30",
+            "swim": "40"
+          }
+        },
+        "senses": {
+          "units": "ft",
+          "ranges": {
+            "darkvision": 120
+          }
+        }
+      },
+      "traits": {
+        "size": "med",
+        "dr": {
+          "value": [
+            "acid",
+            "cold"
+          ]
+        },
+        "languages": {
+          "value": [],
+          "custom": "Сахуагинский"
+        },
+        "important": false
+      }
+    },
+    "prototypeToken": {
+      "name": "Сахуагин-гарпунщик",
+      "actorLink": false,
+      "width": 1,
+      "height": 1,
+      "depth": 1,
+      "disposition": -1,
+      "displayName": 20,
+      "displayBars": 20,
+      "bar1": {
+        "attribute": "attributes.hp"
+      },
+      "appendNumber": true,
+      "texture": {
+        "src": "modules/bagrovoe-bleeding/assets/blood-tide/harpooner.svg",
+        "fit": "contain"
+      },
+      "sight": {
+        "enabled": false
+      },
+      "flags": {
+        "dnd5e": {
+          "lockSize": false,
+          "lockScale": false
+        }
+      }
+    },
+    "items": [
+      {
+        "_id": "c1aa94f3681a1856",
+        "name": "Кровавое безумие",
+        "type": "feat",
+        "img": "icons/svg/blood.svg",
+        "sort": 100000,
+        "flags": {
+          "bagrovoe-bleeding": {
+            "tide": "frenzy"
+          }
+        },
+        "effects": [],
+        "system": {
+          "source": {
+            "rules": "2024",
+            "revision": 1,
+            "book": "Мир Ортес"
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "identifier": "tide-harpooner-frenzy",
+          "description": {
+            "value": "<p>Сахуагин совершает броски атаки с преимуществом, если текущее количество хитов цели меньше её максимума хитов.</p>",
+            "chat": ""
+          },
+          "uses": {
+            "spent": 0,
+            "max": "",
+            "recovery": []
+          },
+          "activities": {}
+        }
+      },
+      {
+        "_id": "08ac01f29f1c2cbc",
+        "name": "Ограниченная земноводность",
+        "type": "feat",
+        "img": "modules/bagrovoe-bleeding/assets/blood-tide/harpooner.svg",
+        "sort": 200000,
+        "flags": {
+          "bagrovoe-bleeding": {
+            "tide": "amphibious"
+          }
+        },
+        "effects": [],
+        "system": {
+          "source": {
+            "rules": "2024",
+            "revision": 1,
+            "book": "Мир Ортес"
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "identifier": "tide-harpooner-amphibious",
+          "description": {
+            "value": "<p>Сахуагин дышит воздухом и водой. Чтобы не задохнуться на суше, он должен погружаться в воду хотя бы раз в 4 часа.</p>",
+            "chat": ""
+          },
+          "uses": {
+            "spent": 0,
+            "max": "",
+            "recovery": []
+          },
+          "activities": {}
+        }
+      },
+      {
+        "_id": "d1127f621edf1264",
+        "name": "След проклятой крови",
+        "type": "feat",
+        "img": "modules/bagrovoe-bleeding/assets/blood-tide/harpooner.svg",
+        "sort": 300000,
+        "flags": {
+          "bagrovoe-bleeding": {
+            "tide": "sense"
+          }
+        },
+        "effects": [],
+        "system": {
+          "source": {
+            "rules": "2024",
+            "revision": 1,
+            "book": "Мир Ортес"
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "identifier": "tide-harpooner-sense",
+          "description": {
+            "value": "<p>Сахуагин знает местоположение каждого существа в пределах 120 футов от себя, на которое действует проклятие от Крови исчадия Варраша. Преграды не мешают этому чувству.</p>",
+            "chat": ""
+          },
+          "uses": {
+            "spent": 0,
+            "max": "",
+            "recovery": []
+          },
+          "activities": {
+            "b08860db6a4b4862": {
+              "_id": "b08860db6a4b4862",
+              "name": "След проклятой крови",
+              "type": "utility",
+              "flags": {
+                "bagrovoe-bleeding": {
+                  "tide": "sense"
+                }
+              },
+              "img": "modules/bagrovoe-bleeding/assets/blood-tide/harpooner.svg",
+              "activation": {
+                "type": "special",
+                "value": 1
+              },
+              "consumption": {
+                "targets": [],
+                "spellSlot": false
+              },
+              "uses": {
+                "spent": 0,
+                "max": "",
+                "recovery": []
+              },
+              "range": {
+                "value": "120",
+                "units": "ft"
+              },
+              "duration": {
+                "units": "inst"
+              },
+              "effects": [],
+              "target": {
+                "affects": {
+                  "type": "",
+                  "count": ""
+                },
+                "template": {
+                  "type": ""
+                },
+                "prompt": false
+              }
+            }
+          }
+        }
+      },
+      {
+        "_id": "e239dc05bb54aef9",
+        "name": "Акулья телепатия",
+        "type": "feat",
+        "img": "icons/creatures/fish/fish-shark-swimming.webp",
+        "sort": 400000,
+        "flags": {
+          "bagrovoe-bleeding": {
+            "tide": "command"
+          }
+        },
+        "effects": [],
+        "system": {
+          "source": {
+            "rules": "2024",
+            "revision": 1,
+            "book": "Мир Ортес"
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "identifier": "tide-harpooner-command",
+          "description": {
+            "value": "<p>Сахуагин телепатически отдаёт приказы одной или нескольким акулам в пределах 120 футов от себя. Акула подчиняется приказу, пока находится в пределах этой дистанции и отдающий приказ сахуагин не находится в состоянии «Недееспособный».</p>",
+            "chat": ""
+          },
+          "uses": {
+            "spent": 0,
+            "max": "",
+            "recovery": []
+          },
+          "activities": {
+            "65656f5aae5d953f": {
+              "_id": "65656f5aae5d953f",
+              "name": "Акулья телепатия",
+              "type": "utility",
+              "flags": {
+                "bagrovoe-bleeding": {
+                  "tide": "command"
+                }
+              },
+              "img": "icons/creatures/fish/fish-shark-swimming.webp",
+              "activation": {
+                "type": "special",
+                "value": 1
+              },
+              "consumption": {
+                "targets": [],
+                "spellSlot": false
+              },
+              "uses": {
+                "spent": 0,
+                "max": "",
+                "recovery": []
+              },
+              "range": {
+                "value": "120",
+                "units": "ft"
+              },
+              "duration": {
+                "units": "inst"
+              },
+              "effects": [],
+              "target": {
+                "affects": {
+                  "type": "",
+                  "count": ""
+                },
+                "template": {
+                  "type": ""
+                },
+                "prompt": false
+              }
+            }
+          }
+        }
+      },
+      {
+        "_id": "77bababaa57622c8",
+        "name": "Мультиатака",
+        "type": "feat",
+        "img": "modules/bagrovoe-bleeding/assets/blood-tide/harpooner.svg",
+        "sort": 500000,
+        "flags": {
+          "bagrovoe-bleeding": {
+            "tide": "multi"
+          }
+        },
+        "effects": [],
+        "system": {
+          "source": {
+            "rules": "2024",
+            "revision": 1,
+            "book": "Мир Ортес"
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "identifier": "tide-harpooner-multi",
+          "description": {
+            "value": "<p>Сахуагин совершает две атаки Костяным копьём или одну атаку Зазубренным гарпуном.</p>",
+            "chat": ""
+          },
+          "uses": {
+            "spent": 0,
+            "max": "",
+            "recovery": []
+          },
+          "activities": {
+            "728a5695e4c6a649": {
+              "_id": "728a5695e4c6a649",
+              "name": "Мультиатака",
+              "type": "utility",
+              "flags": {
+                "bagrovoe-bleeding": {
+                  "tide": "multi"
+                }
+              },
+              "img": "modules/bagrovoe-bleeding/assets/blood-tide/harpooner.svg",
+              "activation": {
+                "type": "action",
+                "value": 1
+              },
+              "consumption": {
+                "targets": [],
+                "spellSlot": false
+              },
+              "uses": {
+                "spent": 0,
+                "max": "",
+                "recovery": []
+              },
+              "range": {
+                "units": "self"
+              },
+              "duration": {
+                "units": "inst"
+              },
+              "effects": [],
+              "target": {
+                "affects": {
+                  "type": "",
+                  "count": ""
+                },
+                "template": {
+                  "type": ""
+                },
+                "prompt": false
+              }
+            }
+          }
+        }
+      },
+      {
+        "_id": "4215d78bd1fca8ed",
+        "name": "Костяное копьё",
+        "type": "feat",
+        "img": "modules/bagrovoe-bleeding/assets/blood-tide/harpooner.svg",
+        "sort": 600000,
+        "flags": {
+          "bagrovoe-bleeding": {
+            "tide": "spear"
+          }
+        },
+        "effects": [],
+        "system": {
+          "source": {
+            "rules": "2024",
+            "revision": 1,
+            "book": "Мир Ортес"
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "identifier": "tide-harpooner-spear",
+          "description": {
+            "value": "<p><em>Рукопашная атака.</em> +5 к попаданию, досягаемость 5 футов, одна цель. <em>Попадание.</em> 7 (1к8 + 3) колющего урона.</p>",
+            "chat": ""
+          },
+          "uses": {
+            "spent": 0,
+            "max": "",
+            "recovery": []
+          },
+          "activities": {
+            "1b9f6f94be494b99": {
+              "_id": "1b9f6f94be494b99",
+              "name": "Костяное копьё",
+              "type": "attack",
+              "flags": {
+                "bagrovoe-bleeding": {
+                  "tide": "spear"
+                }
+              },
+              "img": "modules/bagrovoe-bleeding/assets/blood-tide/harpooner.svg",
+              "activation": {
+                "type": "action",
+                "value": 1
+              },
+              "consumption": {
+                "targets": [],
+                "spellSlot": false
+              },
+              "uses": {
+                "spent": 0,
+                "max": "",
+                "recovery": []
+              },
+              "range": {
+                "value": "5",
+                "units": "ft"
+              },
+              "duration": {
+                "units": "inst"
+              },
+              "effects": [],
+              "target": {
+                "affects": {
+                  "type": "creatureOrObject",
+                  "count": "1"
+                },
+                "template": {
+                  "type": ""
+                },
+                "prompt": false
+              },
+              "attack": {
+                "type": {
+                  "value": "melee",
+                  "classification": "weapon"
+                },
+                "ability": "str",
+                "bonus": "",
+                "flat": false
+              },
+              "damage": {
+                "includeBase": false,
+                "parts": [
+                  {
+                    "number": 1,
+                    "denomination": 8,
+                    "bonus": "@mod",
+                    "types": [
+                      "piercing"
+                    ],
+                    "custom": {
+                      "enabled": false
+                    },
+                    "modifiers": []
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "_id": "bd594c4cc5cbe198",
+        "name": "Зазубренный гарпун",
+        "type": "feat",
+        "img": "modules/bagrovoe-bleeding/assets/blood-tide/harpooner.svg",
+        "sort": 700000,
+        "flags": {
+          "bagrovoe-bleeding": {
+            "tide": "harpoon"
+          }
+        },
+        "effects": [],
+        "system": {
+          "source": {
+            "rules": "2024",
+            "revision": 1,
+            "book": "Мир Ортес"
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "identifier": "tide-harpooner-harpoon",
+          "description": {
+            "value": "<p><em>Дальнобойная атака.</em> +5 к попаданию, дистанция 40 футов, одна цель. Нахождение под водой не создаёт помеху для этой атаки. <em>Попадание.</em> 12 (2к8 + 3) колющего урона. Если цель — существо Большого размера или меньше, она совершает спасбросок Силы СЛ 13. При провале гарпун застревает в цели, а трос натягивается.</p><p>Пока гарпун удерживает цель, она не может добровольно удаляться от сахуагина дальше, чем позволяет длина троса, а сахуагин не может повторно совершать эту атаку.</p>",
+            "chat": ""
+          },
+          "uses": {
+            "spent": 0,
+            "max": "",
+            "recovery": []
+          },
+          "activities": {
+            "e4773c0a1d1176ca": {
+              "_id": "e4773c0a1d1176ca",
+              "name": "Зазубренный гарпун",
+              "type": "attack",
+              "flags": {
+                "bagrovoe-bleeding": {
+                  "tide": "harpoon"
+                }
+              },
+              "img": "modules/bagrovoe-bleeding/assets/blood-tide/harpooner.svg",
+              "activation": {
+                "type": "action",
+                "value": 1
+              },
+              "consumption": {
+                "targets": [],
+                "spellSlot": false
+              },
+              "uses": {
+                "spent": 0,
+                "max": "",
+                "recovery": []
+              },
+              "range": {
+                "value": "40",
+                "units": "ft"
+              },
+              "duration": {
+                "units": "inst"
+              },
+              "effects": [],
+              "target": {
+                "affects": {
+                  "type": "creatureOrObject",
+                  "count": "1"
+                },
+                "template": {
+                  "type": ""
+                },
+                "prompt": false
+              },
+              "attack": {
+                "type": {
+                  "value": "ranged",
+                  "classification": "weapon"
+                },
+                "ability": "str",
+                "bonus": "",
+                "flat": false
+              },
+              "damage": {
+                "includeBase": false,
+                "parts": [
+                  {
+                    "number": 2,
+                    "denomination": 8,
+                    "bonus": "@mod",
+                    "types": [
+                      "piercing"
+                    ],
+                    "custom": {
+                      "enabled": false
+                    },
+                    "modifiers": []
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "_id": "5dd419f1063d0329",
+        "name": "Подтягивание добычи",
+        "type": "feat",
+        "img": "icons/svg/net.svg",
+        "sort": 800000,
+        "flags": {
+          "bagrovoe-bleeding": {
+            "tide": "reel"
+          }
+        },
+        "effects": [],
+        "system": {
+          "source": {
+            "rules": "2024",
+            "revision": 1,
+            "book": "Мир Ортес"
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "identifier": "tide-harpooner-reel",
+          "description": {
+            "value": "<p>Существо, удерживаемое гарпуном сахуагина, совершает спасбросок Силы СЛ 13. При провале сахуагин подтягивает его к себе на 15 футов или до ближайшего препятствия. Длина троса уменьшается на пройденное расстояние.</p>",
+            "chat": ""
+          },
+          "uses": {
+            "spent": 0,
+            "max": "",
+            "recovery": []
+          },
+          "activities": {
+            "ce56c981f64336bb": {
+              "_id": "ce56c981f64336bb",
+              "name": "Подтягивание добычи",
+              "type": "utility",
+              "flags": {
+                "bagrovoe-bleeding": {
+                  "tide": "reel"
+                }
+              },
+              "img": "icons/svg/net.svg",
+              "activation": {
+                "type": "bonus",
+                "value": 1
+              },
+              "consumption": {
+                "targets": [],
+                "spellSlot": false
+              },
+              "uses": {
+                "spent": 0,
+                "max": "",
+                "recovery": []
+              },
+              "range": {
+                "value": "40",
+                "units": "ft"
+              },
+              "duration": {
+                "units": "inst"
+              },
+              "effects": [],
+              "target": {
+                "affects": {
+                  "type": "",
+                  "count": ""
+                },
+                "template": {
+                  "type": ""
+                },
+                "prompt": false
+              }
+            }
+          }
+        }
+      },
+      {
+        "_id": "431f2cf7c6480a7d",
+        "name": "Освобождение от гарпуна",
+        "type": "feat",
+        "img": "icons/svg/net.svg",
+        "sort": 900000,
+        "flags": {
+          "bagrovoe-bleeding": {
+            "tide": "rope"
+          }
+        },
+        "effects": [],
+        "system": {
+          "source": {
+            "rules": "2024",
+            "revision": 1,
+            "book": "Мир Ортес"
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "identifier": "tide-harpooner-rope",
+          "description": {
+            "value": "<p>Удерживаемое существо или другое существо в пределах 5 футов от него может действием совершить проверку Силы (Атлетика) или Ловкости (Ловкость рук) СЛ 13. При успехе оно извлекает гарпун. Трос имеет КД 12, 5 хитов и иммунитет к урону ядом и психическому урону. Если трос уничтожен или удерживаемое существо телепортируется, оно освобождается.</p>",
+            "chat": ""
+          },
+          "uses": {
+            "spent": 0,
+            "max": "",
+            "recovery": []
+          },
+          "activities": {
+            "14751131ad459098": {
+              "_id": "14751131ad459098",
+              "name": "Освобождение от гарпуна",
+              "type": "utility",
+              "flags": {
+                "bagrovoe-bleeding": {
+                  "tide": "rope"
+                }
+              },
+              "img": "icons/svg/net.svg",
+              "activation": {
+                "type": "special",
+                "value": 1
+              },
+              "consumption": {
+                "targets": [],
+                "spellSlot": false
+              },
+              "uses": {
+                "spent": 0,
+                "max": "",
+                "recovery": []
+              },
+              "range": {
+                "units": "self"
+              },
+              "duration": {
+                "units": "inst"
+              },
+              "effects": [],
+              "target": {
+                "affects": {
+                  "type": "",
+                  "count": ""
+                },
+                "template": {
+                  "type": ""
+                },
+                "prompt": false
+              }
+            }
+          }
+        }
+      }
+    ],
+    "effects": []
+  },
+  {
+    "_id": "b549a179489a5e61",
+    "name": "Воин сахуагинов",
+    "type": "npc",
+    "img": "modules/bagrovoe-bleeding/assets/blood-tide/warrior.svg",
+    "folder": null,
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "bagrovoe-bleeding": {
+        "category": "Сахуагины · охотничий отряд",
+        "tideRole": "warrior"
+      }
+    },
+    "system": {
+      "source": {
+        "rules": "2024",
+        "revision": 1,
+        "book": "MM 2025 · Мир Ортес"
+      },
+      "abilities": {
+        "str": {
+          "value": 13,
+          "proficient": 0
+        },
+        "dex": {
+          "value": 11,
+          "proficient": 0
+        },
+        "con": {
+          "value": 12,
+          "proficient": 0
+        },
+        "int": {
+          "value": 12,
+          "proficient": 0
+        },
+        "wis": {
+          "value": 13,
+          "proficient": 0
+        },
+        "cha": {
+          "value": 9,
+          "proficient": 0
+        }
+      },
+      "skills": {
+        "prc": {
+          "value": 2,
+          "ability": "wis"
+        }
+      },
+      "details": {
+        "cr": 0.5,
+        "type": {
+          "value": "fiend",
+          "subtype": "сахуагин"
+        },
+        "alignment": "Законно-злой",
+        "biography": {
+          "public": "<p>Между пальцами натянуты перепонки. На руке вырезан знак раскрытой акульей пасти.</p>",
+          "value": "<p>Между пальцами натянуты перепонки. На руке вырезан знак раскрытой акульей пасти.</p><h3>Три удара в глубине</h3><p>Первый охраняет Сайру в 10 футах над дном. Второй у колокола, в 20 футах над дном. Если он успеет подать сигнал, придёт Белая Пасть.</p><p>У обоих на поясе мешочки для добычи.</p>"
+        }
+      },
+      "attributes": {
+        "ac": {
+          "flat": 12,
+          "calcs": [
+            "natural"
+          ]
+        },
+        "hp": {
+          "max": 22,
+          "value": 22,
+          "formula": "4d8 + 4",
+          "temp": 0
+        },
+        "init": {
+          "roll": {
+            "bonus": ""
+          }
+        },
+        "movement": {
+          "units": "ft",
+          "speeds": {
+            "walk": "30",
+            "swim": "40"
+          }
+        },
+        "senses": {
+          "units": "ft",
+          "ranges": {
+            "darkvision": 120
+          }
+        }
+      },
+      "traits": {
+        "size": "med",
+        "dr": {
+          "value": [
+            "acid",
+            "cold"
+          ]
+        },
+        "languages": {
+          "value": [],
+          "custom": "Сахуагинский"
+        },
+        "important": false
+      }
+    },
+    "prototypeToken": {
+      "name": "Воин сахуагинов",
+      "actorLink": false,
+      "width": 1,
+      "height": 1,
+      "depth": 1,
+      "disposition": -1,
+      "displayName": 20,
+      "displayBars": 20,
+      "bar1": {
+        "attribute": "attributes.hp"
+      },
+      "appendNumber": true,
+      "texture": {
+        "src": "modules/bagrovoe-bleeding/assets/blood-tide/warrior.svg",
+        "fit": "contain"
+      },
+      "sight": {
+        "enabled": false
+      },
+      "flags": {
+        "dnd5e": {
+          "lockSize": false,
+          "lockScale": false
+        }
+      }
+    },
+    "items": [
+      {
+        "_id": "674a76457010bc17",
+        "name": "Кровавое безумие",
+        "type": "feat",
+        "img": "icons/svg/blood.svg",
+        "sort": 100000,
+        "flags": {
+          "bagrovoe-bleeding": {
+            "tide": "frenzy"
+          }
+        },
+        "effects": [],
+        "system": {
+          "source": {
+            "rules": "2024",
+            "revision": 1,
+            "book": "MM 2025 · Мир Ортес"
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "identifier": "tide-warrior-frenzy",
+          "description": {
+            "value": "<p>Сахуагин совершает броски атаки с преимуществом, если текущее количество хитов цели меньше её максимума хитов.</p>",
+            "chat": ""
+          },
+          "uses": {
+            "spent": 0,
+            "max": "",
+            "recovery": []
+          },
+          "activities": {}
+        }
+      },
+      {
+        "_id": "e028678c883127f1",
+        "name": "Ограниченная земноводность",
+        "type": "feat",
+        "img": "modules/bagrovoe-bleeding/assets/blood-tide/warrior.svg",
+        "sort": 200000,
+        "flags": {
+          "bagrovoe-bleeding": {
+            "tide": "amphibious"
+          }
+        },
+        "effects": [],
+        "system": {
+          "source": {
+            "rules": "2024",
+            "revision": 1,
+            "book": "MM 2025 · Мир Ортес"
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "identifier": "tide-warrior-amphibious",
+          "description": {
+            "value": "<p>Сахуагин дышит воздухом и водой. Чтобы не задохнуться на суше, он должен погружаться в воду хотя бы раз в 4 часа.</p>",
+            "chat": ""
+          },
+          "uses": {
+            "spent": 0,
+            "max": "",
+            "recovery": []
+          },
+          "activities": {}
+        }
+      },
+      {
+        "_id": "13637b5e2f1f8bf2",
+        "name": "След проклятой крови",
+        "type": "feat",
+        "img": "modules/bagrovoe-bleeding/assets/blood-tide/warrior.svg",
+        "sort": 300000,
+        "flags": {
+          "bagrovoe-bleeding": {
+            "tide": "sense"
+          }
+        },
+        "effects": [],
+        "system": {
+          "source": {
+            "rules": "2024",
+            "revision": 1,
+            "book": "MM 2025 · Мир Ортес"
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "identifier": "tide-warrior-sense",
+          "description": {
+            "value": "<p>Сахуагин знает местоположение каждого существа в пределах 120 футов от себя, на которое действует проклятие от Крови исчадия Варраша. Преграды не мешают этому чувству.</p>",
+            "chat": ""
+          },
+          "uses": {
+            "spent": 0,
+            "max": "",
+            "recovery": []
+          },
+          "activities": {
+            "705aef89f1bcf0bd": {
+              "_id": "705aef89f1bcf0bd",
+              "name": "След проклятой крови",
+              "type": "utility",
+              "flags": {
+                "bagrovoe-bleeding": {
+                  "tide": "sense"
+                }
+              },
+              "img": "modules/bagrovoe-bleeding/assets/blood-tide/warrior.svg",
+              "activation": {
+                "type": "special",
+                "value": 1
+              },
+              "consumption": {
+                "targets": [],
+                "spellSlot": false
+              },
+              "uses": {
+                "spent": 0,
+                "max": "",
+                "recovery": []
+              },
+              "range": {
+                "value": "120",
+                "units": "ft"
+              },
+              "duration": {
+                "units": "inst"
+              },
+              "effects": [],
+              "target": {
+                "affects": {
+                  "type": "",
+                  "count": ""
+                },
+                "template": {
+                  "type": ""
+                },
+                "prompt": false
+              }
+            }
+          }
+        }
+      },
+      {
+        "_id": "d68aeffda9f50af8",
+        "name": "Акулья телепатия",
+        "type": "feat",
+        "img": "icons/creatures/fish/fish-shark-swimming.webp",
+        "sort": 400000,
+        "flags": {
+          "bagrovoe-bleeding": {
+            "tide": "command"
+          }
+        },
+        "effects": [],
+        "system": {
+          "source": {
+            "rules": "2024",
+            "revision": 1,
+            "book": "MM 2025 · Мир Ортес"
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "identifier": "tide-warrior-command",
+          "description": {
+            "value": "<p>Сахуагин телепатически отдаёт приказы одной или нескольким акулам в пределах 120 футов от себя. Акула подчиняется приказу, пока находится в пределах этой дистанции и отдающий приказ сахуагин не находится в состоянии «Недееспособный».</p>",
+            "chat": ""
+          },
+          "uses": {
+            "spent": 0,
+            "max": "",
+            "recovery": []
+          },
+          "activities": {
+            "55a7594caed71200": {
+              "_id": "55a7594caed71200",
+              "name": "Акулья телепатия",
+              "type": "utility",
+              "flags": {
+                "bagrovoe-bleeding": {
+                  "tide": "command"
+                }
+              },
+              "img": "icons/creatures/fish/fish-shark-swimming.webp",
+              "activation": {
+                "type": "special",
+                "value": 1
+              },
+              "consumption": {
+                "targets": [],
+                "spellSlot": false
+              },
+              "uses": {
+                "spent": 0,
+                "max": "",
+                "recovery": []
+              },
+              "range": {
+                "value": "120",
+                "units": "ft"
+              },
+              "duration": {
+                "units": "inst"
+              },
+              "effects": [],
+              "target": {
+                "affects": {
+                  "type": "",
+                  "count": ""
+                },
+                "template": {
+                  "type": ""
+                },
+                "prompt": false
+              }
+            }
+          }
+        }
+      },
+      {
+        "_id": "2cbc730e19af7fc7",
+        "name": "Мультиатака",
+        "type": "feat",
+        "img": "modules/bagrovoe-bleeding/assets/blood-tide/warrior.svg",
+        "sort": 500000,
+        "flags": {
+          "bagrovoe-bleeding": {
+            "tide": "multi"
+          }
+        },
+        "effects": [],
+        "system": {
+          "source": {
+            "rules": "2024",
+            "revision": 1,
+            "book": "MM 2025 · Мир Ортес"
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "identifier": "tide-warrior-multi",
+          "description": {
+            "value": "<p>Сахуагин совершает две атаки Когтями.</p>",
+            "chat": ""
+          },
+          "uses": {
+            "spent": 0,
+            "max": "",
+            "recovery": []
+          },
+          "activities": {
+            "3d002b49066e1866": {
+              "_id": "3d002b49066e1866",
+              "name": "Мультиатака",
+              "type": "utility",
+              "flags": {
+                "bagrovoe-bleeding": {
+                  "tide": "multi"
+                }
+              },
+              "img": "modules/bagrovoe-bleeding/assets/blood-tide/warrior.svg",
+              "activation": {
+                "type": "action",
+                "value": 1
+              },
+              "consumption": {
+                "targets": [],
+                "spellSlot": false
+              },
+              "uses": {
+                "spent": 0,
+                "max": "",
+                "recovery": []
+              },
+              "range": {
+                "units": "self"
+              },
+              "duration": {
+                "units": "inst"
+              },
+              "effects": [],
+              "target": {
+                "affects": {
+                  "type": "",
+                  "count": ""
+                },
+                "template": {
+                  "type": ""
+                },
+                "prompt": false
+              }
+            }
+          }
+        }
+      },
+      {
+        "_id": "a0de166e1015a39d",
+        "name": "Когти",
+        "type": "feat",
+        "img": "icons/skills/melee/strike-slashes-red.webp",
+        "sort": 600000,
+        "flags": {
+          "bagrovoe-bleeding": {
+            "tide": "claw"
+          }
+        },
+        "effects": [],
+        "system": {
+          "source": {
+            "rules": "2024",
+            "revision": 1,
+            "book": "MM 2025 · Мир Ортес"
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "identifier": "tide-warrior-claw",
+          "description": {
+            "value": "<p><em>Рукопашная атака.</em> +3 к попаданию, досягаемость 5 футов, одна цель. <em>Попадание.</em> 4 (1к6 + 1) рубящего урона.</p>",
+            "chat": ""
+          },
+          "uses": {
+            "spent": 0,
+            "max": "",
+            "recovery": []
+          },
+          "activities": {
+            "32a9beff47a7d600": {
+              "_id": "32a9beff47a7d600",
+              "name": "Когти",
+              "type": "attack",
+              "flags": {
+                "bagrovoe-bleeding": {
+                  "tide": "claw"
+                }
+              },
+              "img": "icons/skills/melee/strike-slashes-red.webp",
+              "activation": {
+                "type": "action",
+                "value": 1
+              },
+              "consumption": {
+                "targets": [],
+                "spellSlot": false
+              },
+              "uses": {
+                "spent": 0,
+                "max": "",
+                "recovery": []
+              },
+              "range": {
+                "value": "5",
+                "units": "ft"
+              },
+              "duration": {
+                "units": "inst"
+              },
+              "effects": [],
+              "target": {
+                "affects": {
+                  "type": "creatureOrObject",
+                  "count": "1"
+                },
+                "template": {
+                  "type": ""
+                },
+                "prompt": false
+              },
+              "attack": {
+                "type": {
+                  "value": "melee",
+                  "classification": "weapon"
+                },
+                "ability": "str",
+                "bonus": "",
+                "flat": false
+              },
+              "damage": {
+                "includeBase": false,
+                "parts": [
+                  {
+                    "number": 1,
+                    "denomination": 6,
+                    "bonus": "@mod",
+                    "types": [
+                      "slashing"
+                    ],
+                    "custom": {
+                      "enabled": false
+                    },
+                    "modifiers": []
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "_id": "cb5dd367f6d45928",
+        "name": "Пять ударов в колокол",
+        "type": "feat",
+        "img": "icons/svg/sound.svg",
+        "sort": 700000,
+        "flags": {
+          "bagrovoe-bleeding": {
+            "tide": "alarm"
+          }
+        },
+        "effects": [],
+        "system": {
+          "source": {
+            "rules": "2024",
+            "revision": 1,
+            "book": "MM 2025 · Мир Ортес"
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "identifier": "tide-warrior-alarm",
+          "description": {
+            "value": "<p>Сахуагин пять раз ударяет в исправный сигнальный колокол в пределах 5 футов от себя. Белая Пасть прибывает в начале второго раунда после подачи сигнала. Повторный сигнал не даёт дополнительного эффекта.</p>",
+            "chat": ""
+          },
+          "uses": {
+            "spent": 0,
+            "max": "",
+            "recovery": []
+          },
+          "activities": {
+            "05395a0ba703d0c2": {
+              "_id": "05395a0ba703d0c2",
+              "name": "Пять ударов в колокол",
+              "type": "utility",
+              "flags": {
+                "bagrovoe-bleeding": {
+                  "tide": "alarm"
+                }
+              },
+              "img": "icons/svg/sound.svg",
+              "activation": {
+                "type": "action",
+                "value": 1
+              },
+              "consumption": {
+                "targets": [],
+                "spellSlot": false
+              },
+              "uses": {
+                "spent": 0,
+                "max": "",
+                "recovery": []
+              },
+              "range": {
+                "units": "self"
+              },
+              "duration": {
+                "units": "inst"
+              },
+              "effects": [],
+              "target": {
+                "affects": {
+                  "type": "",
+                  "count": ""
+                },
+                "template": {
+                  "type": ""
+                },
+                "prompt": false
+              }
+            }
+          }
+        }
+      },
+      {
+        "_id": "52d153f6f2b0f87a",
+        "name": "Сигнальный колокол",
+        "type": "feat",
+        "img": "modules/bagrovoe-bleeding/assets/blood-tide/warrior.svg",
+        "sort": 800000,
+        "flags": {
+          "bagrovoe-bleeding": {
+            "tide": "bell"
+          }
+        },
+        "effects": [],
+        "system": {
+          "source": {
+            "rules": "2024",
+            "revision": 1,
+            "book": "MM 2025 · Мир Ортес"
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "identifier": "tide-warrior-bell",
+          "description": {
+            "value": "<p>Колокол имеет КД 15, 15 хитов и иммунитет к урону ядом и психическому урону. Существо в пределах 5 футов от колокола может действием совершить проверку Ловкости с использованием воровских инструментов СЛ 13. При успехе механизм заклинивает. Разрушенный или заклиненный колокол не издаёт звука.</p>",
+            "chat": ""
+          },
+          "uses": {
+            "spent": 0,
+            "max": "",
+            "recovery": []
+          },
+          "activities": {
+            "8337dff762fa2072": {
+              "_id": "8337dff762fa2072",
+              "name": "Сигнальный колокол",
+              "type": "utility",
+              "flags": {
+                "bagrovoe-bleeding": {
+                  "tide": "bell"
+                }
+              },
+              "img": "modules/bagrovoe-bleeding/assets/blood-tide/warrior.svg",
+              "activation": {
+                "type": "special",
+                "value": 1
+              },
+              "consumption": {
+                "targets": [],
+                "spellSlot": false
+              },
+              "uses": {
+                "spent": 0,
+                "max": "",
+                "recovery": []
+              },
+              "range": {
+                "units": "self"
+              },
+              "duration": {
+                "units": "inst"
+              },
+              "effects": [],
+              "target": {
+                "affects": {
+                  "type": "",
+                  "count": ""
+                },
+                "template": {
+                  "type": ""
+                },
+                "prompt": false
+              }
+            }
+          }
+        }
+      }
+    ],
+    "effects": []
+  },
+  {
+    "_id": "57af9ee837ee6a04",
+    "name": "Акула-охотник",
+    "type": "npc",
+    "img": "modules/bagrovoe-bleeding/assets/blood-tide/hunter.svg",
+    "folder": null,
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "bagrovoe-bleeding": {
+        "category": "Акулы",
+        "tideRole": "hunter"
+      }
+    },
+    "system": {
+      "source": {
+        "rules": "2024",
+        "revision": 1,
+        "book": "MM 2025 · Мир Ортес"
+      },
+      "abilities": {
+        "str": {
+          "value": 18,
+          "proficient": 0
+        },
+        "dex": {
+          "value": 14,
+          "proficient": 0
+        },
+        "con": {
+          "value": 15,
+          "proficient": 0
+        },
+        "int": {
+          "value": 1,
+          "proficient": 0
+        },
+        "wis": {
+          "value": 10,
+          "proficient": 0
+        },
+        "cha": {
+          "value": 4,
+          "proficient": 0
+        }
+      },
+      "skills": {
+        "prc": {
+          "value": 1,
+          "ability": "wis"
+        }
+      },
+      "details": {
+        "cr": 2,
+        "type": {
+          "value": "beast",
+          "subtype": "акула"
+        },
+        "alignment": "Без мировоззрения",
+        "biography": {
+          "public": "<p>Серый силуэт скользит между стеблями, разворачиваясь на запах крови.</p>",
+          "value": "<p>Серый силуэт скользит между стеблями, разворачиваясь на запах крови.</p><h3>Три удара в глубине</h3><p>Две акулы идут с противоположных флангов на высоте 15 и 35 футов. Охотятся на раненых. Без сахуагинов раненая акула уходит.</p><p>Зубы и шкура.</p>"
+        }
+      },
+      "attributes": {
+        "ac": {
+          "flat": 12,
+          "calcs": [
+            "natural"
+          ]
+        },
+        "hp": {
+          "max": 45,
+          "value": 45,
+          "formula": "6d10 + 12",
+          "temp": 0
+        },
+        "init": {
+          "roll": {
+            "bonus": ""
+          }
+        },
+        "movement": {
+          "units": "ft",
+          "speeds": {
+            "walk": "5",
+            "swim": "40"
+          }
+        },
+        "senses": {
+          "units": "ft",
+          "ranges": {
+            "blindsight": 60
+          }
+        }
+      },
+      "traits": {
+        "size": "lg",
+        "dr": {
+          "value": []
+        },
+        "languages": {
+          "value": [],
+          "custom": ""
+        },
+        "important": false
+      }
+    },
+    "prototypeToken": {
+      "name": "Акула-охотник",
+      "actorLink": false,
+      "width": 2,
+      "height": 2,
+      "depth": 2,
+      "disposition": -1,
+      "displayName": 20,
+      "displayBars": 20,
+      "bar1": {
+        "attribute": "attributes.hp"
+      },
+      "appendNumber": true,
+      "texture": {
+        "src": "modules/bagrovoe-bleeding/assets/blood-tide/hunter.svg",
+        "fit": "contain"
+      },
+      "sight": {
+        "enabled": false
+      },
+      "flags": {
+        "dnd5e": {
+          "lockSize": false,
+          "lockScale": false
+        }
+      }
+    },
+    "items": [
+      {
+        "_id": "15d765c00b37fdda",
+        "name": "Водное дыхание",
+        "type": "feat",
+        "img": "modules/bagrovoe-bleeding/assets/blood-tide/hunter.svg",
+        "sort": 100000,
+        "flags": {
+          "bagrovoe-bleeding": {
+            "tide": "water"
+          }
+        },
+        "effects": [],
+        "system": {
+          "source": {
+            "rules": "2024",
+            "revision": 1,
+            "book": "MM 2025 · Мир Ортес"
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "identifier": "tide-hunter-water",
+          "description": {
+            "value": "<p>Акула дышит только под водой.</p>",
+            "chat": ""
+          },
+          "uses": {
+            "spent": 0,
+            "max": "",
+            "recovery": []
+          },
+          "activities": {}
+        }
+      },
+      {
+        "_id": "f9564fbbc2b31e27",
+        "name": "Укус",
+        "type": "feat",
+        "img": "icons/creatures/fish/fish-shark-swimming.webp",
+        "sort": 200000,
+        "flags": {
+          "bagrovoe-bleeding": {
+            "tide": "bite"
+          }
+        },
+        "effects": [],
+        "system": {
+          "source": {
+            "rules": "2024",
+            "revision": 1,
+            "book": "MM 2025 · Мир Ортес"
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "identifier": "tide-hunter-bite",
+          "description": {
+            "value": "<p><em>Рукопашная атака.</em> +6 к попаданию, досягаемость 5 футов, одна цель. Если текущее количество хитов цели меньше её максимума хитов, акула совершает бросок атаки с преимуществом. <em>Попадание.</em> 14 (3к6 + 4) колющего урона.</p>",
+            "chat": ""
+          },
+          "uses": {
+            "spent": 0,
+            "max": "",
+            "recovery": []
+          },
+          "activities": {
+            "23ea6b432576a56f": {
+              "_id": "23ea6b432576a56f",
+              "name": "Укус",
+              "type": "attack",
+              "flags": {
+                "bagrovoe-bleeding": {
+                  "tide": "bite"
+                }
+              },
+              "img": "icons/creatures/fish/fish-shark-swimming.webp",
+              "activation": {
+                "type": "action",
+                "value": 1
+              },
+              "consumption": {
+                "targets": [],
+                "spellSlot": false
+              },
+              "uses": {
+                "spent": 0,
+                "max": "",
+                "recovery": []
+              },
+              "range": {
+                "value": "5",
+                "units": "ft"
+              },
+              "duration": {
+                "units": "inst"
+              },
+              "effects": [],
+              "target": {
+                "affects": {
+                  "type": "creatureOrObject",
+                  "count": "1"
+                },
+                "template": {
+                  "type": ""
+                },
+                "prompt": false
+              },
+              "attack": {
+                "type": {
+                  "value": "melee",
+                  "classification": "weapon"
+                },
+                "ability": "str",
+                "bonus": "",
+                "flat": false
+              },
+              "damage": {
+                "includeBase": false,
+                "parts": [
+                  {
+                    "number": 3,
+                    "denomination": 6,
+                    "bonus": "@mod",
+                    "types": [
+                      "piercing"
+                    ],
+                    "custom": {
+                      "enabled": false
+                    },
+                    "modifiers": []
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    ],
+    "effects": []
+  },
+  {
+    "_id": "94dfa3ab64fe1b3d",
+    "name": "Белая Пасть",
+    "type": "npc",
+    "img": "modules/bagrovoe-bleeding/assets/blood-tide/white.svg",
+    "folder": null,
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "bagrovoe-bleeding": {
+        "category": "Акулы",
+        "tideRole": "white"
+      }
+    },
+    "system": {
+      "source": {
+        "rules": "2024",
+        "revision": 1,
+        "book": "MM 2025 · Мир Ортес"
+      },
+      "abilities": {
+        "str": {
+          "value": 23,
+          "proficient": 0
+        },
+        "dex": {
+          "value": 11,
+          "proficient": 0
+        },
+        "con": {
+          "value": 21,
+          "proficient": 0
+        },
+        "int": {
+          "value": 1,
+          "proficient": 0
+        },
+        "wis": {
+          "value": 10,
+          "proficient": 0
+        },
+        "cha": {
+          "value": 5,
+          "proficient": 0
+        }
+      },
+      "skills": {
+        "prc": {
+          "value": 1,
+          "ability": "wis"
+        }
+      },
+      "details": {
+        "cr": 5,
+        "type": {
+          "value": "beast",
+          "subtype": "акула"
+        },
+        "alignment": "Без мировоззрения",
+        "biography": {
+          "public": "<p>Семиметровая белёсая акула со шрамами на морде. Под спинным плавником затянута сбруя из кожи и кости.</p>",
+          "value": "<p>Семиметровая белёсая акула со шрамами на морде. Под спинным плавником затянута сбруя из кожи и кости.</p><h3>Три удара в глубине</h3><p>Приучена к пяти быстрым ударам колокола. Держится за северной границей поляны. Входит с высоты 40 футов через один полный раунд после сигнала и атакует ближайшую раненую жертву. Если погибнет, в питомнике Карраша останется на одну гигантскую акулу меньше.</p><p>Челюсти, сбруя и шесть крупных зубов.</p>"
+        }
+      },
+      "attributes": {
+        "ac": {
+          "flat": 13,
+          "calcs": [
+            "natural"
+          ]
+        },
+        "hp": {
+          "max": 92,
+          "value": 92,
+          "formula": "8d12 + 40",
+          "temp": 0
+        },
+        "init": {
+          "roll": {
+            "bonus": "3"
+          }
+        },
+        "movement": {
+          "units": "ft",
+          "speeds": {
+            "walk": "5",
+            "swim": "60"
+          }
+        },
+        "senses": {
+          "units": "ft",
+          "ranges": {
+            "blindsight": 60
+          }
+        }
+      },
+      "traits": {
+        "size": "huge",
+        "dr": {
+          "value": []
+        },
+        "languages": {
+          "value": [],
+          "custom": ""
+        },
+        "important": false
+      }
+    },
+    "prototypeToken": {
+      "name": "Белая Пасть",
+      "actorLink": false,
+      "width": 3,
+      "height": 3,
+      "depth": 3,
+      "disposition": -1,
+      "displayName": 20,
+      "displayBars": 20,
+      "bar1": {
+        "attribute": "attributes.hp"
+      },
+      "appendNumber": false,
+      "texture": {
+        "src": "modules/bagrovoe-bleeding/assets/blood-tide/white.svg",
+        "fit": "contain"
+      },
+      "sight": {
+        "enabled": false
+      },
+      "flags": {
+        "dnd5e": {
+          "lockSize": false,
+          "lockScale": false
+        }
+      }
+    },
+    "items": [
+      {
+        "_id": "3281336d01cd880d",
+        "name": "Водное дыхание",
+        "type": "feat",
+        "img": "modules/bagrovoe-bleeding/assets/blood-tide/white.svg",
+        "sort": 100000,
+        "flags": {
+          "bagrovoe-bleeding": {
+            "tide": "water"
+          }
+        },
+        "effects": [],
+        "system": {
+          "source": {
+            "rules": "2024",
+            "revision": 1,
+            "book": "MM 2025 · Мир Ортес"
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "identifier": "tide-white-water",
+          "description": {
+            "value": "<p>Акула дышит только под водой.</p>",
+            "chat": ""
+          },
+          "uses": {
+            "spent": 0,
+            "max": "",
+            "recovery": []
+          },
+          "activities": {}
+        }
+      },
+      {
+        "_id": "57d844f6be18e822",
+        "name": "Укус",
+        "type": "feat",
+        "img": "icons/creatures/fish/fish-shark-swimming.webp",
+        "sort": 200000,
+        "flags": {
+          "bagrovoe-bleeding": {
+            "tide": "bite"
+          }
+        },
+        "effects": [],
+        "system": {
+          "source": {
+            "rules": "2024",
+            "revision": 1,
+            "book": "MM 2025 · Мир Ортес"
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "identifier": "tide-white-bite",
+          "description": {
+            "value": "<p><em>Рукопашная атака.</em> +9 к попаданию, досягаемость 5 футов, одна цель. Если текущее количество хитов цели меньше её максимума хитов, акула совершает бросок атаки с преимуществом. <em>Попадание.</em> 22 (3к10 + 6) колющего урона.</p>",
+            "chat": ""
+          },
+          "uses": {
+            "spent": 0,
+            "max": "",
+            "recovery": []
+          },
+          "activities": {
+            "854cf0b677910623": {
+              "_id": "854cf0b677910623",
+              "name": "Укус",
+              "type": "attack",
+              "flags": {
+                "bagrovoe-bleeding": {
+                  "tide": "bite"
+                }
+              },
+              "img": "icons/creatures/fish/fish-shark-swimming.webp",
+              "activation": {
+                "type": "action",
+                "value": 1
+              },
+              "consumption": {
+                "targets": [],
+                "spellSlot": false
+              },
+              "uses": {
+                "spent": 0,
+                "max": "",
+                "recovery": []
+              },
+              "range": {
+                "value": "5",
+                "units": "ft"
+              },
+              "duration": {
+                "units": "inst"
+              },
+              "effects": [],
+              "target": {
+                "affects": {
+                  "type": "creatureOrObject",
+                  "count": "1"
+                },
+                "template": {
+                  "type": ""
+                },
+                "prompt": false
+              },
+              "attack": {
+                "type": {
+                  "value": "melee",
+                  "classification": "weapon"
+                },
+                "ability": "str",
+                "bonus": "",
+                "flat": false
+              },
+              "damage": {
+                "includeBase": false,
+                "parts": [
+                  {
+                    "number": 3,
+                    "denomination": 10,
+                    "bonus": "@mod",
+                    "types": [
+                      "piercing"
+                    ],
+                    "custom": {
+                      "enabled": false
+                    },
+                    "modifiers": []
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      {
+        "_id": "ea2d99cd11d89931",
+        "name": "Мультиатака",
+        "type": "feat",
+        "img": "modules/bagrovoe-bleeding/assets/blood-tide/white.svg",
+        "sort": 300000,
+        "flags": {
+          "bagrovoe-bleeding": {
+            "tide": "multi"
+          }
+        },
+        "effects": [],
+        "system": {
+          "source": {
+            "rules": "2024",
+            "revision": 1,
+            "book": "MM 2025 · Мир Ортес"
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "identifier": "tide-white-multi",
+          "description": {
+            "value": "<p>Белая Пасть совершает две атаки Укусом.</p>",
+            "chat": ""
+          },
+          "uses": {
+            "spent": 0,
+            "max": "",
+            "recovery": []
+          },
+          "activities": {
+            "6eb900ecd3f8b227": {
+              "_id": "6eb900ecd3f8b227",
+              "name": "Мультиатака",
+              "type": "utility",
+              "flags": {
+                "bagrovoe-bleeding": {
+                  "tide": "multi"
+                }
+              },
+              "img": "modules/bagrovoe-bleeding/assets/blood-tide/white.svg",
+              "activation": {
+                "type": "action",
+                "value": 1
+              },
+              "consumption": {
+                "targets": [],
+                "spellSlot": false
+              },
+              "uses": {
+                "spent": 0,
+                "max": "",
+                "recovery": []
+              },
+              "range": {
+                "units": "self"
+              },
+              "duration": {
+                "units": "inst"
+              },
+              "effects": [],
+              "target": {
+                "affects": {
+                  "type": "",
+                  "count": ""
+                },
+                "template": {
+                  "type": ""
+                },
+                "prompt": false
+              }
+            }
+          }
+        }
+      }
+    ],
+    "effects": []
+  },
+  {
+    "_id": "fc32350f18fb037e",
+    "name": "Сайра",
+    "type": "npc",
+    "img": "modules/bagrovoe-bleeding/assets/blood-tide/saira.svg",
+    "folder": null,
+    "ownership": {
+      "default": 0
+    },
+    "flags": {
+      "bagrovoe-bleeding": {
+        "category": "Нерисса · разведчица",
+        "tideRole": "saira"
+      }
+    },
+    "system": {
+      "source": {
+        "rules": "2024",
+        "revision": 1,
+        "book": "Мир Ортес"
+      },
+      "abilities": {
+        "str": {
+          "value": 13,
+          "proficient": 0
+        },
+        "dex": {
+          "value": 14,
+          "proficient": 0
+        },
+        "con": {
+          "value": 12,
+          "proficient": 0
+        },
+        "int": {
+          "value": 11,
+          "proficient": 0
+        },
+        "wis": {
+          "value": 15,
+          "proficient": 0
+        },
+        "cha": {
+          "value": 12,
+          "proficient": 0
+        }
+      },
+      "skills": {
+        "prc": {
+          "value": 1,
+          "ability": "wis"
+        },
+        "ath": {
+          "value": 1,
+          "ability": "str"
+        },
+        "ste": {
+          "value": 1,
+          "ability": "dex"
+        },
+        "sur": {
+          "value": 1,
+          "ability": "wis"
+        },
+        "ins": {
+          "value": 1,
+          "ability": "wis"
+        }
+      },
+      "details": {
+        "cr": 1,
+        "type": {
+          "value": "humanoid",
+          "subtype": "тритон"
+        },
+        "alignment": "Нейтрально-добрая",
+        "biography": {
+          "public": "<p>Тритонка с тёмными волосами и тонкими плавниками на предплечьях. На разбитом коралловом панцире виден знак разведчиков Нериссы. Держится собранно, даже когда ей больно.</p>",
+          "value": "<p>Тритонка с тёмными волосами и тонкими плавниками на предплечьях. На разбитом коралловом панцире виден знак разведчиков Нериссы. Держится собранно, даже когда ей больно.</p><h3>Три удара в глубине</h3><p>Сайре 32 года. Одна из одиннадцати пропавших разведчиков. Её поймали повторно после побега. Жестами предупреждает о засаде. После освобождения укрывается, помогает союзникам и ведёт их в Нериссу. За спасение и лечение поручится перед капитаном Варкосом.</p><p>Знает дорогу к Коралловым садам, имя Карраша и расположение скелета. Видела, как пленных уводят в святилище. Цель ритуала ей неизвестна.</p>"
+        }
+      },
+      "attributes": {
+        "ac": {
+          "flat": 12,
+          "calcs": [
+            "natural"
+          ]
+        },
+        "hp": {
+          "max": 38,
+          "value": 7,
+          "formula": "7d8 + 7",
+          "temp": 0
+        },
+        "init": {
+          "roll": {
+            "bonus": ""
+          }
+        },
+        "movement": {
+          "units": "ft",
+          "speeds": {
+            "walk": "30",
+            "swim": "40"
+          }
+        },
+        "senses": {
+          "units": "ft",
+          "ranges": {
+            "darkvision": 60
+          }
+        }
+      },
+      "traits": {
+        "size": "med",
+        "dr": {
+          "value": []
+        },
+        "languages": {
+          "value": [
+            "common",
+            "aquan"
+          ],
+          "custom": ""
+        },
+        "important": true
+      }
+    },
+    "prototypeToken": {
+      "name": "Сайра",
+      "actorLink": false,
+      "width": 1,
+      "height": 1,
+      "depth": 1,
+      "disposition": 1,
+      "displayName": 20,
+      "displayBars": 20,
+      "bar1": {
+        "attribute": "attributes.hp"
+      },
+      "appendNumber": false,
+      "texture": {
+        "src": "modules/bagrovoe-bleeding/assets/blood-tide/saira.svg",
+        "fit": "contain"
+      },
+      "sight": {
+        "enabled": false
+      },
+      "flags": {
+        "dnd5e": {
+          "lockSize": false,
+          "lockScale": false
+        }
+      }
+    },
+    "items": [
+      {
+        "_id": "cf28970724f46b41",
+        "name": "Цепи якоря",
+        "type": "feat",
+        "img": "icons/svg/padlock.svg",
+        "sort": 100000,
+        "flags": {
+          "bagrovoe-bleeding": {
+            "tide": "release"
+          }
+        },
+        "effects": [],
+        "system": {
+          "source": {
+            "rules": "2024",
+            "revision": 1,
+            "book": "Мир Ортес"
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "identifier": "tide-saira-release",
+          "description": {
+            "value": "<p>Пока Сайра прикована к якорю, она находится в состоянии «Опутанный». Существо в пределах 5 футов от неё может действием открыть замок ключом Варраша, вскрыть его успешной проверкой Ловкости с использованием воровских инструментов СЛ 14 или разорвать цепь успешной проверкой Силы (Атлетика) СЛ 17.</p><p>Звено цепи имеет КД 17 и 10 хитов. Если замок открыт, цепь разорвана, звено уничтожено или Сайра телепортируется, она освобождается.</p>",
+            "chat": ""
+          },
+          "uses": {
+            "spent": 0,
+            "max": "",
+            "recovery": []
+          },
+          "activities": {
+            "010e2df046882c23": {
+              "_id": "010e2df046882c23",
+              "name": "Цепи якоря",
+              "type": "utility",
+              "flags": {
+                "bagrovoe-bleeding": {
+                  "tide": "release"
+                }
+              },
+              "img": "icons/svg/padlock.svg",
+              "activation": {
+                "type": "special",
+                "value": 1
+              },
+              "consumption": {
+                "targets": [],
+                "spellSlot": false
+              },
+              "uses": {
+                "spent": 0,
+                "max": "",
+                "recovery": []
+              },
+              "range": {
+                "units": "self"
+              },
+              "duration": {
+                "units": "inst"
+              },
+              "effects": [],
+              "target": {
+                "affects": {
+                  "type": "",
+                  "count": ""
+                },
+                "template": {
+                  "type": ""
+                },
+                "prompt": false
+              }
+            }
+          }
+        }
+      },
+      {
+        "_id": "2701e815fa3619ef",
+        "name": "Помощь в бою",
+        "type": "feat",
+        "img": "icons/svg/upgrade.svg",
+        "sort": 200000,
+        "flags": {
+          "bagrovoe-bleeding": {
+            "tide": "help"
+          }
+        },
+        "effects": [],
+        "system": {
+          "source": {
+            "rules": "2024",
+            "revision": 1,
+            "book": "Мир Ортес"
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "identifier": "tide-saira-help",
+          "description": {
+            "value": "<p>Сайра отвлекает одного противника в пределах 5 футов от себя. Следующий бросок атаки союзника по этому противнику до начала следующего хода Сайры совершается с преимуществом. Сайра не может совершать это действие, пока прикована к якорю.</p>",
+            "chat": ""
+          },
+          "uses": {
+            "spent": 0,
+            "max": "",
+            "recovery": []
+          },
+          "activities": {
+            "e40195acfb0e5bb9": {
+              "_id": "e40195acfb0e5bb9",
+              "name": "Помощь в бою",
+              "type": "utility",
+              "flags": {
+                "bagrovoe-bleeding": {
+                  "tide": "help"
+                }
+              },
+              "img": "icons/svg/upgrade.svg",
+              "activation": {
+                "type": "action",
+                "value": 1
+              },
+              "consumption": {
+                "targets": [],
+                "spellSlot": false
+              },
+              "uses": {
+                "spent": 0,
+                "max": "",
+                "recovery": []
+              },
+              "range": {
+                "value": "5",
+                "units": "ft"
+              },
+              "duration": {
+                "units": "inst"
+              },
+              "effects": [],
+              "target": {
+                "affects": {
+                  "type": "",
+                  "count": ""
+                },
+                "template": {
+                  "type": ""
+                },
+                "prompt": false
+              }
+            }
+          }
+        }
+      },
+      {
+        "_id": "c9a144ac4e49b83e",
+        "name": "Засада",
+        "type": "feat",
+        "img": "modules/bagrovoe-bleeding/assets/blood-tide/saira.svg",
+        "sort": 300000,
+        "flags": {
+          "bagrovoe-bleeding": {
+            "tide": "hide"
+          }
+        },
+        "effects": [],
+        "system": {
+          "source": {
+            "rules": "2024",
+            "revision": 1,
+            "book": "Мир Ортес"
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "identifier": "tide-saira-hide",
+          "description": {
+            "value": "<p>Если Сайра свободна от цепей, находится в сильно заслонённой местности или за укрытием на три четверти либо полным укрытием и ни один враг её не видит, она совершает проверку Ловкости (Скрытность) СЛ 15. При успехе Сайра получает состояние «Невидимый» до тех пор, пока не выдаст себя или её не обнаружат. Результат проверки определяет СЛ проверки Мудрости (Внимательность) для её обнаружения.</p>",
+            "chat": ""
+          },
+          "uses": {
+            "spent": 0,
+            "max": "",
+            "recovery": []
+          },
+          "activities": {
+            "2e5b24bdaebc0ea0": {
+              "_id": "2e5b24bdaebc0ea0",
+              "name": "Засада",
+              "type": "utility",
+              "flags": {
+                "bagrovoe-bleeding": {
+                  "tide": "hide"
+                }
+              },
+              "img": "modules/bagrovoe-bleeding/assets/blood-tide/saira.svg",
+              "activation": {
+                "type": "action",
+                "value": 1
+              },
+              "consumption": {
+                "targets": [],
+                "spellSlot": false
+              },
+              "uses": {
+                "spent": 0,
+                "max": "",
+                "recovery": []
+              },
+              "range": {
+                "units": "self"
+              },
+              "duration": {
+                "units": "inst"
+              },
+              "effects": [],
+              "target": {
+                "affects": {
+                  "type": "",
+                  "count": ""
+                },
+                "template": {
+                  "type": ""
+                },
+                "prompt": false
+              }
+            }
+          }
+        }
+      },
+      {
+        "_id": "4196bec3726bc3f3",
+        "name": "Обитательница глубин",
+        "type": "feat",
+        "img": "modules/bagrovoe-bleeding/assets/blood-tide/saira.svg",
+        "sort": 400000,
+        "flags": {
+          "bagrovoe-bleeding": {
+            "tide": "dive"
+          }
+        },
+        "effects": [],
+        "system": {
+          "source": {
+            "rules": "2024",
+            "revision": 1,
+            "book": "Мир Ортес"
+          },
+          "type": {
+            "value": "monster",
+            "subtype": ""
+          },
+          "identifier": "tide-saira-dive",
+          "description": {
+            "value": "<p>Сайра дышит воздухом и водой. В пределах 60 футов она видит при тусклом освещении как при ярком, а в темноте — как при тусклом. В темноте она различает только оттенки серого.</p>",
+            "chat": ""
+          },
+          "uses": {
+            "spent": 0,
+            "max": "",
+            "recovery": []
+          },
+          "activities": {}
+        }
+      }
+    ],
+    "effects": [
+      {
+        "_id": "45560b8ac8cb03db",
+        "name": "Прикована к якорю",
+        "type": "condition",
+        "img": "icons/svg/padlock.svg",
+        "transfer": false,
+        "disabled": false,
+        "statuses": [
+          "restrained"
+        ],
+        "flags": {
+          "bagrovoe-bleeding": {
+            "tide": "chains"
+          },
+          "dnd5e": {
+            "isTemporary": true
+          }
+        },
+        "system": {
+          "type": "restrained",
+          "changes": []
+        },
+        "description": "<p>Пока Сайра прикована к якорю, она находится в состоянии «Опутанный».</p>"
+      }
+    ]
+  }
+]
